@@ -34,7 +34,8 @@ const long POSITION_DEADBAND_TICKS = 1;  // 1 encoder tick stop window for high 
 const long SPEED_RAMP_TICKS = 800;  // decelerate over final travel to reduce overshoot in speed mode
 
 // --- Fault/Stall Checks ---
-const unsigned long STALL_DETECT_MS = 700;
+const unsigned long STALL_DETECT_MS = 1800;  // no-encoder-motion window before fault
+const unsigned long STALL_ARM_DELAY_MS = 1200;  // grace time after a move command before stall checks arm
 const unsigned long HOME_TIMEOUT_MS = 45000;
 const float HOME_BACKOFF_MM = 1.0;  // back off switch after homing so normal moves are unblocked
 const float JOG_TEST_MM = 0.50;  // per-command jog distance for safe testing
@@ -71,6 +72,7 @@ long lastMoveStartTicks = 0;
 bool hasMoveForCalibration = false;
 
 unsigned long lastMotionMs = 0;
+unsigned long motionCommandStartedMs = 0;
 long lastEncoderForStall = 0;
 
 bool stepPinHigh = false;
@@ -136,7 +138,7 @@ void setup() {
 
   scale.begin();
   scale.setGain(GAIN_128);
-  scale.setTimeout(1000);
+  scale.setTimeout(80);   // short timeout so a missing HX711 doesn't block the main loop
   scale.setScale(hx711ScaleFactor);
 
   digitalWrite(STEP_PIN, LOW);
@@ -156,7 +158,9 @@ void loop() {
   updateIndexPulse();
   checkGlobalSafety();
 
-  updateLoadCellGapModel();
+  if (edmSimEnabled) {
+    updateLoadCellGapModel();
+  }
 
   if (systemFault || !isEnabled) {
     stopPulses();
@@ -223,6 +227,10 @@ void processSerialCommand() {
   char cmd = Serial.read();
 
   if (systemFault && cmd != 'r') {
+    Serial.println("!! Command ignored: system fault active. Send 'r' to reset. !!");
+    while (Serial.available() > 0) {
+      Serial.read();
+    }
     return;
   }
 
@@ -344,7 +352,8 @@ void processSerialCommand() {
       Serial.println(loadCellTare);
       break;
     }
-    case 'm': {
+    case 'm':
+    case 'M': {
       if (!isHomed) {
         Serial.println("!! Move rejected: home first with 'h' !!");
         break;
@@ -380,6 +389,7 @@ void processSerialCommand() {
       target = mmToTicks(mm);
       lastEncoderForStall = encoderCount;
       lastMotionMs = millis();
+      motionCommandStartedMs = lastMotionMs;
       lastMoveStartTicks = encoderCount;
       hasMoveForCalibration = true;
       isEnabled = true;
@@ -740,6 +750,7 @@ void safeJogTest(float jogMm) {
   hasMoveForCalibration = true;
   lastEncoderForStall = encoderCount;
   lastMotionMs = millis();
+  motionCommandStartedMs = lastMotionMs;
   isEnabled = true;
   Serial.print(">> Jog start: ");
   Serial.print(jogMm, 3);
@@ -831,11 +842,18 @@ void checkGlobalSafety() {
   bool commandingMotion = (fabs(output) > MIN_STEP_RATE);
   bool farFromTarget = (labs((long)target - encNow) > POSITION_DEADBAND_TICKS);
   if (isEnabled && commandingMotion && farFromTarget) {
-    if (millis() - lastMotionMs > STALL_DETECT_MS) {
+    unsigned long nowMs = millis();
+    if (nowMs - motionCommandStartedMs < STALL_ARM_DELAY_MS) {
+      return;
+    }
+
+    if (nowMs - lastMotionMs > STALL_DETECT_MS) {
       systemFault = true;
       isEnabled = false;
       stopPulses();
-      Serial.println("!! STALL DETECTED: no encoder movement !!");
+      Serial.print("!! STALL DETECTED: no encoder movement for ");
+      Serial.print(nowMs - lastMotionMs);
+      Serial.println(" ms !!");
     }
   }
 }

@@ -36,7 +36,8 @@ const long POSITION_DEADBAND_TICKS = 1;  // 1 encoder tick stop window for high 
 const long SPEED_RAMP_TICKS = 800;  // decelerate over final travel to reduce overshoot in speed mode
 
 // --- Fault/Stall Checks ---
-const unsigned long STALL_DETECT_MS = 700;
+const unsigned long STALL_DETECT_MS = 1800;  // no-encoder-motion window before fault
+const unsigned long STALL_ARM_DELAY_MS = 1200;  // grace time after a move command before stall checks arm
 const unsigned long HOME_TIMEOUT_MS = 45000;
 const float HOME_BACKOFF_MM = 1.0;  // back off switch after homing so normal moves are unblocked
 const float JOG_TEST_MM = 0.50;  // per-command jog distance for safe testing
@@ -73,6 +74,7 @@ long lastMoveStartTicks = 0;
 bool hasMoveForCalibration = false;
 
 unsigned long lastMotionMs = 0;
+unsigned long motionCommandStartedMs = 0;
 long lastEncoderForStall = 0;
 
 bool stepPinHigh = false;
@@ -103,41 +105,41 @@ void applyEdmGapControl();
 const char* gapStateName();
 void printEdmSettings();
 
-#line 104 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 106 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long mmToTicks(float mm);
-#line 108 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 110 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 float ticksToMm(long ticks);
-#line 112 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 114 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long softLimitMinTicks();
-#line 116 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 118 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long softLimitMaxTicks();
-#line 120 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 122 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void setup();
-#line 151 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 153 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void loop();
-#line 222 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 226 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void processSerialCommand();
-#line 533 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 543 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void runStepGenerator(double requestedRate);
-#line 573 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 583 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void homeAxisToIndex();
-#line 723 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 733 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void safeJogTest(float jogMm);
-#line 794 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 805 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void checkGlobalSafety();
-#line 902 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 920 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 bool isAlarmActive();
-#line 932 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 950 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void updateIndexPulse();
-#line 942 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 960 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void stopPulses();
-#line 947 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 965 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void applySoftLimits();
-#line 952 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 970 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void printMenu();
-#line 994 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1012 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void readEncoderA();
-#line 104 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 106 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long mmToTicks(float mm) {
   return (long)(mm * ticksPerMm);
 }
@@ -193,7 +195,9 @@ void loop() {
   updateIndexPulse();
   checkGlobalSafety();
 
-  updateLoadCellGapModel();
+  if (edmSimEnabled) {
+    updateLoadCellGapModel();
+  }
 
   if (systemFault || !isEnabled) {
     stopPulses();
@@ -260,6 +264,10 @@ void processSerialCommand() {
   char cmd = Serial.read();
 
   if (systemFault && cmd != 'r') {
+    Serial.println("!! Command ignored: system fault active. Send 'r' to reset. !!");
+    while (Serial.available() > 0) {
+      Serial.read();
+    }
     return;
   }
 
@@ -381,7 +389,8 @@ void processSerialCommand() {
       Serial.println(loadCellTare);
       break;
     }
-    case 'm': {
+    case 'm':
+    case 'M': {
       if (!isHomed) {
         Serial.println("!! Move rejected: home first with 'h' !!");
         break;
@@ -417,6 +426,7 @@ void processSerialCommand() {
       target = mmToTicks(mm);
       lastEncoderForStall = encoderCount;
       lastMotionMs = millis();
+      motionCommandStartedMs = lastMotionMs;
       lastMoveStartTicks = encoderCount;
       hasMoveForCalibration = true;
       isEnabled = true;
@@ -777,6 +787,7 @@ void safeJogTest(float jogMm) {
   hasMoveForCalibration = true;
   lastEncoderForStall = encoderCount;
   lastMotionMs = millis();
+  motionCommandStartedMs = lastMotionMs;
   isEnabled = true;
   Serial.print(">> Jog start: ");
   Serial.print(jogMm, 3);
@@ -868,11 +879,18 @@ void checkGlobalSafety() {
   bool commandingMotion = (fabs(output) > MIN_STEP_RATE);
   bool farFromTarget = (labs((long)target - encNow) > POSITION_DEADBAND_TICKS);
   if (isEnabled && commandingMotion && farFromTarget) {
-    if (millis() - lastMotionMs > STALL_DETECT_MS) {
+    unsigned long nowMs = millis();
+    if (nowMs - motionCommandStartedMs < STALL_ARM_DELAY_MS) {
+      return;
+    }
+
+    if (nowMs - lastMotionMs > STALL_DETECT_MS) {
       systemFault = true;
       isEnabled = false;
       stopPulses();
-      Serial.println("!! STALL DETECTED: no encoder movement !!");
+      Serial.print("!! STALL DETECTED: no encoder movement for ");
+      Serial.print(nowMs - lastMotionMs);
+      Serial.println(" ms !!");
     }
   }
 }
