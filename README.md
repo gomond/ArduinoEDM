@@ -1,8 +1,15 @@
 # ArduinoEDM
-Effectively this is a starting point or hardware simulator for building an EDM using an Arduino UNO R4 
-I plan to make it a fully fledged desktop RAM EDM with a GUI display similar to the one on Andys Machines but using the Ben Fleming Power supply.
+Effectively this is an EDM starting point,
+or hardware simulator for building an EDM using an Arduino UNO R4 
+
+I plan to make it a fully fledged desktop RAM EDM,
+with a GUI display similar to the one on Andys Machines. 
+Though using the Ben Fleming Power supply.
 Feel free to fork and contribute if you like it. 
-Closed-loop STEP/DIR axis controller for an Arduino UNO R4 (Minima/WiFi), using a quadrature scale encoder and optional EDM gap simulation based on an HX711 load-cell interface.
+
+Closed-loop STEP/DIR axis controller for an Arduino UNO R4 (Minima/WiFi), 
+using a quadrature scale encoder and optional 
+EDM gap simulation based on an HX711 load-cell interface.
 
 ## What this project does
 
