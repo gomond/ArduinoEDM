@@ -1,5 +1,72 @@
 # ArduinoEDM Testing Procedures
 
+## 0. Printable bench wiring checklist
+
+Use this as a pre-power checklist. Mark each item PASS before running motion.
+
+### Power and ground
+
+- [ ] UNO R4 powered correctly (USB or regulated supply)
+- [ ] UNO R4 GND tied to driver logic GND
+- [ ] UNO R4 GND tied to HX711 GND
+- [ ] UNO R4 GND tied to encoder GND
+- [ ] Limit switch returns tied to GND
+- [ ] No high-current EDM return sharing thin MCU signal ground path
+
+### Motor driver interface (TB1)
+
+- [ ] D5 -> STEP input
+- [ ] D6 -> DIR input
+- [ ] Driver ALARM -> D7
+- [ ] Driver input common/logic reference wired per driver manual
+
+### Limit switches (TB2)
+
+- [ ] Lower switch NO contact -> D8
+- [ ] Upper switch NO contact -> D9
+- [ ] Other side of each switch -> GND
+- [ ] Manual press test shows `LIM L:ON` / `LIM U:ON` in status line
+
+### Encoder (TB3)
+
+- [ ] Encoder A -> D2
+- [ ] Encoder B -> D3
+- [ ] Encoder Z -> D4 (only if used)
+- [ ] Encoder VCC/GND correct for sensor type
+- [ ] Encoder cable routed away from motor power leads
+
+### HX711 and load cell (TB4/TB5)
+
+- [ ] HX711 DOUT -> D10
+- [ ] HX711 SCK -> D11
+- [ ] HX711 VCC/GND correct
+- [ ] Load cell wired to HX711 (E+/E-/A+/A-)
+- [ ] HX711 wiring physically separated from motor/EDM power cabling
+
+### First command sequence (safe)
+
+- [ ] `r` reset accepted
+- [ ] `h` homing completes all 4 stages
+- [ ] `m10` moves in expected direction
+- [ ] `t` tare accepted
+- [ ] `u` gives stable HX reading
+
+### EDM simulation quick check
+
+- [ ] `g` enables simulation and motion starts
+- [ ] `x` shows expected feed direction and gap state
+- [ ] If gap state never changes under load: `F` toggles inversion and retest
+- [ ] `s` stops motion immediately
+- [ ] `g` disables simulation before manual `m` moves
+
+### Field checklist (compact)
+
+`r -> h -> m10 -> t -> u -> g -> x -> (if needed F) -> s -> g(off)`
+
+### Resume from LOCKED (compact)
+
+`[LOCKED] -> r -> h -> (if move test needed: g(off) -> m10) -> t -> d0/d1 -> g -> x`
+
 ## 1. Basic bring-up
 
 1. Wire hardware per README pin map.
@@ -149,12 +216,17 @@ The sim only moves the axis — it does not control any EDM power circuitry.
    Axis should begin creeping slowly in the feed direction.
 8. Apply gentle increasing load to the load cell to simulate spark/short conditions.
    - Watch `x` report gap state change: `OPEN → SPARK → SHORT`.
-   - In SHORT state, axis should reverse (retract).
+   - In SHORT state, axis should retract briefly, then re-approach.
+9. If gap states never change under load, toggle HX signal inversion:
+   ```
+   F
+   ```
 9. Release load — gap should return to OPEN and resume feed.
 
 ### Stop
 10. Send `s` at any time to stop motion.
-11. Send `g` to disable EDM simulation.
+11. Send `o` to hold position when your algorithm reports completion.
+12. Send `g` to disable EDM simulation before manual `m` moves.
 
 ### Thresholds (adjust with `p` command)
 ```
@@ -182,6 +254,7 @@ After any fault:
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `m` command accepted but no motion, stall fault after ~2 s | HX711 blocking main loop via long timeout | Ensure `edmSimEnabled` is false, or verify HX711 wiring |
+| `m` command accepted but target keeps changing | EDM simulation still enabled | Send `g` to disable sim before manual moves |
 | Homing timeout | Wrong motor direction or limit switch wiring | Toggle `STEP_DIR_SWAP` or `LIMIT_ACTIVE_LOW` |
 | Both limits ON at rest | Wiring short or wrong active-level polarity | Check `LIMIT_ACTIVE_LOW` and wiring |
 | Jog works but `m` does not | `isHomed` is false | Send `h` or `z` first |

@@ -113,7 +113,14 @@ long loadCellRaw = 0;
 float loadCellFiltered = 0.0f;
 long loadCellRawDeltaAbs = 0;
 long loadCellDeltaAbs = 0;
-unsigned long lastHxReadMs = 0;m100
+long loadCellSignedDelta = 0;
+long gapSignal = 0;
+bool edmInvertHxSignal = true;
+bool edmCycleComplete = false;
+long edmRetractPulseTicks = 40;
+bool edmShortRetractActive = false;
+long edmShortRetractTarget = 0;
+unsigned long lastHxReadMs = 0;
 bool hxHasLastAcceptedRaw = false;
 long hxLastAcceptedRaw = 0;
 long hxMedianWindow[5] = {0, 0, 0, 0, 0};
@@ -314,6 +321,10 @@ void processSerialCommand() {
       loadCellFiltered = 0.0f;
       loadCellRawDeltaAbs = 0;
       loadCellDeltaAbs = 0;
+      loadCellSignedDelta = 0;
+      gapSignal = 0;
+      edmCycleComplete = false;
+      edmShortRetractActive = false;
       hxHasLastAcceptedRaw = false;
       hxLastAcceptedRaw = 0;
       hxMedianCount = 0;
@@ -331,9 +342,56 @@ void processSerialCommand() {
       edmSimEnabled = !edmSimEnabled;
       if (!edmSimEnabled) {
         commandSpeedLimit = 0.0;
+        edmShortRetractActive = false;
+        isEnabled = false;
+        stopPulses();
+      } else {
+        edmCycleComplete = false;
+        gapState = GAP_OPEN;
+        edmShortRetractActive = false;
+        target = encoderCount;
+        isEnabled = true;
+        lastEncoderForStall = encoderCount;
+        lastMotionMs = millis();
+        motionCommandStartedMs = millis();
+        if (!edmLoadCellReady) {
+          Serial.println("!! WARNING: Load cell not tared. Send 't' to tare before running EDM sim, or thresholds will be unreliable. !!");
+        }
       }
       Serial.print(">> EDM gap simulation ");
-      Serial.println(edmSimEnabled ? "ENABLED" : "DISABLED");
+      Serial.println(edmSimEnabled ? "ENABLED (armed)" : "DISABLED");
+      break;
+    case 'o':
+    case 'O':
+      edmCycleComplete = !edmCycleComplete;
+      edmShortRetractActive = false;
+      if (edmCycleComplete) {
+        target = encoderCount;
+        commandSpeedLimit = 0.0;
+        stopPulses();
+      }
+      Serial.print(">> EDM cycle completion signal: ");
+      Serial.println(edmCycleComplete ? "COMPLETE (cycle hold)" : "RUN (cycle active)");
+      break;
+    case 'b':
+    case 'B': {
+      long ticks = Serial.parseInt();
+      if (ticks < 1 || ticks > 5000) {
+        Serial.print(">> Short retract pulse: ");
+        Serial.print(edmRetractPulseTicks);
+        Serial.println(" ticks (use b[1..5000] to change)");
+        break;
+      }
+      edmRetractPulseTicks = ticks;
+      Serial.print(">> Short retract pulse set: ");
+      Serial.print(edmRetractPulseTicks);
+      Serial.println(" ticks");
+      break;
+    }
+    case 'F':
+      edmInvertHxSignal = !edmInvertHxSignal;
+      Serial.print(">> Invert HX signal: ");
+      Serial.println(edmInvertHxSignal ? "ON" : "OFF");
       break;
     case 'd': {
       int mode = Serial.parseInt();
@@ -484,6 +542,9 @@ void processSerialCommand() {
       loadCellFiltered = (float)loadCellRaw;
       loadCellRawDeltaAbs = 0;
       loadCellDeltaAbs = 0;
+      loadCellSignedDelta = 0;
+      gapSignal = 0;
+      edmShortRetractActive = false;
       edmLoadCellReady = true;
       gapState = GAP_OPEN;
       Serial.print(">> Load cell tare set: ");
@@ -1275,7 +1336,9 @@ bool refreshHxSample(bool forceRead) {
   loadCellRawDeltaAbs = labs(medianRaw - loadCellTare);
   loadCellFiltered = (LOADCELL_ALPHA * (float)medianRaw) + ((1.0f - LOADCELL_ALPHA) * loadCellFiltered);
   long delta = (long)loadCellFiltered - loadCellTare;
+  loadCellSignedDelta = delta;
   loadCellDeltaAbs = labs(delta);
+  gapSignal = edmInvertHxSignal ? -delta : delta;
   return true;
 }
 
@@ -1396,33 +1459,60 @@ void updateLoadCellGapModel() {
   // refreshHxSample() is called unconditionally in loop(); data is already current.
   if (!edmLoadCellReady) return;
 
+  GapState prevGapState = gapState;
   switch (gapState) {
     case GAP_OPEN:
-      if (loadCellDeltaAbs >= gapShortEnter) gapState = GAP_SHORT;
-      else if (loadCellDeltaAbs >= gapSparkEnter) gapState = GAP_SPARK;
+      if (gapSignal >= gapShortEnter) gapState = GAP_SHORT;
+      else if (gapSignal >= gapSparkEnter) gapState = GAP_SPARK;
       break;
     case GAP_SPARK:
-      if (loadCellDeltaAbs >= gapShortEnter) gapState = GAP_SHORT;
-      else if (loadCellDeltaAbs <= gapSparkExit) gapState = GAP_OPEN;
+      if (gapSignal >= gapShortEnter) gapState = GAP_SHORT;
+      else if (gapSignal <= gapSparkExit) gapState = GAP_OPEN;
       break;
     case GAP_SHORT:
-      if (loadCellDeltaAbs <= gapShortExit) {
-        if (loadCellDeltaAbs >= gapSparkEnter) gapState = GAP_SPARK;
+      if (gapSignal <= gapShortExit) {
+        if (gapSignal >= gapSparkEnter) gapState = GAP_SPARK;
         else gapState = GAP_OPEN;
       }
       break;
   }
+
+  // On each short-entry edge, plan a small single retract pulse to minimize ram deflection.
+  if (gapState == GAP_SHORT && prevGapState != GAP_SHORT) {
+    long retractTicks = (edmFeedTowardLower ? +edmRetractPulseTicks : -edmRetractPulseTicks);
+    edmShortRetractTarget = encoderCount + retractTicks;
+    edmShortRetractActive = true;
+  }
 }
 
 void applyEdmGapControl() {
+  if (edmCycleComplete) {
+    target = encoderCount;
+    commandSpeedLimit = 0.0;
+    edmShortRetractActive = false;
+    return;
+  }
+
   long deltaTicks = edmFeedTowardLower ? -gapTargetHorizonTicks : gapTargetHorizonTicks;
   double stateRate = edmFeedRate;
 
   if (gapState == GAP_SPARK) {
     stateRate = edmSparkRate;
   } else if (gapState == GAP_SHORT) {
-    deltaTicks = -deltaTicks;
     stateRate = edmRetractRate;
+    if (edmShortRetractActive) {
+      target = edmShortRetractTarget;
+      commandSpeedLimit = stateRate;
+      if (labs(target - encoderCount) <= POSITION_DEADBAND_TICKS || gapSignal <= gapShortExit) {
+        edmShortRetractActive = false;
+      }
+      return;
+    }
+
+    // Hold after a short retract pulse. The loop then re-approaches and keeps pulsing the surface.
+    target = encoderCount;
+    commandSpeedLimit = edmSparkRate;
+    return;
   }
 
   target = encoderCount + deltaTicks;
@@ -1485,7 +1575,7 @@ void applySoftLimits() {
 }
 
 void printMenu() {
-  Serial.println("Commands: 'h' Home | 'm[mm]' Move to mm | 'm[mm],[mm/s]' Move at speed | 'c[actual_mm]' Calibrate scale by travel | 'C[t/mm]' Set axis scale directly | 'f[val]' Set HX711 factor | 'j' Jog +0.50mm | 'k' Jog -0.50mm | 'g' EDM sim on/off | 'd[0|1]' Feed dir (0=UPPER,1=LOWER,toggle if blank) | 'p[se,sx,he,hx]' Thresholds | 'v[f,s,r]' Rates | 'q[steps]' Horizon | 'w[val]' Home jam threshold (w0 disable) | 'a' ANSI dashboard on/off | 't' Tare | 'u' HX711 sample | 'U' HX711 stream 5s | 'y' HX health stats | 'x' EDM status | 'i' Stepper test (50 pulses) | 'l' Limit test (10s) | 's' Stop | 'z' Zero | 'r' Reset");
+  Serial.println("Commands: 'h' Home | 'm[mm]' Move to mm | 'm[mm],[mm/s]' Move at speed | 'c[actual_mm]' Calibrate scale by travel | 'C[t/mm]' Set axis scale directly | 'f[val]' Set HX711 factor | 'j' Jog +0.50mm | 'k' Jog -0.50mm | 'g' EDM sim on/off | 'o' EDM cycle complete toggle | 'b[ticks]' Short retract pulse size | 'F' Toggle invert HX signal | 'd[0|1]' Feed dir (0=UPPER,1=LOWER,toggle if blank) | 'p[se,sx,he,hx]' Thresholds | 'v[f,s,r]' Rates | 'q[steps]' Horizon | 'w[val]' Home jam threshold (w0 disable) | 'a' ANSI dashboard on/off | 't' Tare | 'u' HX711 sample | 'U' HX711 stream 5s | 'y' HX health stats | 'x' EDM status | 'i' Stepper test (50 pulses) | 'l' Limit test (10s) | 's' Stop | 'z' Zero | 'r' Reset");
 }
 
 void renderAnsiDashboard() {
@@ -1528,10 +1618,16 @@ void renderAnsiDashboard() {
 
   Serial.print("EDM Sim    : ");
   Serial.println(edmSimEnabled ? "ON" : "OFF");
+  Serial.print("EDM Cycle  : ");
+  Serial.println(edmCycleComplete ? "COMPLETE (hold)" : "RUNNING");
   Serial.print("Gap State  : ");
   Serial.println(gapStateName());
+  Serial.print("Gap Signal : ");
+  Serial.println(gapSignal);
   Serial.print("HX |Delta| : ");
   Serial.println(loadCellDeltaAbs);
+  Serial.print("HX Delta   : ");
+  Serial.println(loadCellSignedDelta);
   Serial.print("HX Raw     : ");
   Serial.println(loadCellRaw);
 
@@ -1569,6 +1665,16 @@ void printEdmSettings() {
   Serial.println(gapTargetHorizonTicks);
   Serial.print("   current gap: ");
   Serial.println(gapStateName());
+  Serial.print("   gap signal (signed, processed): ");
+  Serial.println(gapSignal);
+  Serial.print("   HX signed delta (centi-g): ");
+  Serial.println(loadCellSignedDelta);
+  Serial.print("   invert HX signal: ");
+  Serial.println(edmInvertHxSignal ? "yes" : "no");
+  Serial.print("   cycle complete: ");
+  Serial.println(edmCycleComplete ? "yes" : "no");
+  Serial.print("   short retract pulse ticks: ");
+  Serial.println(edmRetractPulseTicks);
   Serial.print("   load-cell abs delta: ");
   Serial.println(loadCellDeltaAbs);
   Serial.print("   load-cell sample (centi-g): ");

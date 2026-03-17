@@ -20,7 +20,7 @@ EDM gap simulation based on an HX711 load-cell interface.
 - Includes EDM gap simulation mode:
   - `OPEN` gap: feed toward work.
   - `SPARK` gap: slow feed.
-  - `SHORT` condition: retract.
+  - `SHORT` condition: short retract pulse, then re-approach.
 
 ## Hardware targets
 
@@ -51,6 +51,83 @@ EDM gap simulation based on an HX711 load-cell interface.
 
 - HX DOUT: D10
 - HX SCK: D11
+
+## Wiring schematic
+
+### Embedded diagram
+
+```mermaid
+flowchart LR
+  U[Arduino UNO R4\n(Minima/WiFi)]
+
+  D[Motor Driver / Servo Interface]
+  L1[Lower Limit Switch\nNO to GND]
+  L2[Upper Limit Switch\nNO to GND]
+  E[Linear Scale Encoder\nA/B/Z]
+  H[HX711 Module]
+  LC[Load Cell]
+  AL[Driver Alarm Output]
+
+  U -- D5 STEP --> D
+  U -- D6 DIR --> D
+  AL -- D7 ALARM --> U
+
+  U -- D8 LOWER_LIMIT --> L1
+  U -- D9 UPPER_LIMIT --> L2
+
+  U -- D2 --> E
+  U -- D3 --> E
+  U -- D4 --> E
+
+  U -- D10 HX_DOUT --> H
+  U -- D11 HX_SCK --> H
+  H --- LC
+
+  U --- GND
+  D --- GND
+  H --- GND
+  E --- GND
+  L1 --- GND
+  L2 --- GND
+
+  U --- 5V
+  H --- 5V
+  E --- 5V
+```
+
+### Connection table (netlist style)
+
+| From | Signal | To | Notes |
+|---|---|---|---|
+| UNO R4 D5 | STEP | Driver STEP+ (or STEP input) | Pulse output |
+| UNO R4 D6 | DIR | Driver DIR+ (or DIR input) | Direction output |
+| Driver ALARM output | ALARM | UNO R4 D7 | Active-low by default in firmware |
+| UNO R4 D8 | LOWER_LIMIT | Lower switch NO contact | Other side of switch to GND |
+| UNO R4 D9 | UPPER_LIMIT | Upper switch NO contact | Other side of switch to GND |
+| Encoder A | A | UNO R4 D2 | Interrupt-capable input |
+| Encoder B | B | UNO R4 D3 | Interrupt-capable input |
+| Encoder Z (optional) | Z | UNO R4 D4 | Set ENC_HAS_Z=true only when wired |
+| HX711 DOUT | HX_DOUT | UNO R4 D10 | Data from HX711 |
+| HX711 SCK | HX_SCK | UNO R4 D11 | Clock to HX711 |
+| Load cell | E+/E-/A+/A- | HX711 terminals | Per HX711 board labeling |
+| UNO R4 5V | +5V | HX711 VCC, Encoder VCC | Keep current budget in mind |
+| UNO R4 GND | GND | Driver logic GND, HX711 GND, Encoder GND, switch returns | Common reference ground required |
+
+### Panel wiring labels (suggested)
+
+Use these labels on terminal blocks and harnesses for faster setup/debug:
+
+- TB1 Motor driver: STEP, DIR, ALARM, GND
+- TB2 Limits: LIM_LOWER, LIM_UPPER, GND
+- TB3 Encoder: ENC_A, ENC_B, ENC_Z, +5V, GND
+- TB4 HX711 digital: HX_DOUT, HX_SCK, +5V, GND
+- TB5 Load cell to HX711: LC_E+, LC_E-, LC_A+, LC_A-
+
+Electrical safety guidance:
+
+- Keep logic grounds and high-current EDM discharge return paths separated; tie at a controlled star point.
+- Route HX711 and encoder wiring away from motor power leads.
+- Use twisted/shielded cable for encoder A/B/Z where possible.
 
 ## Important configuration values
 
@@ -94,6 +171,9 @@ Open Serial Monitor at `115200 baud`.
 EDM simulation commands:
 
 - `g` Toggle EDM simulation mode on/off.
+- `o` Toggle EDM cycle completion (hold position when complete).
+- `b[ticks]` Set short retract pulse size (ticks).
+- `F` Toggle HX711 signal inversion for gap detection.
 - `t` Tare load cell baseline.
 - `u` Print one HX711 sample (`centi-g`, `tare`, `abs delta`).
 - `U` Stream HX711 samples for 5 seconds (`s` to stop early).
@@ -115,9 +195,11 @@ EDM simulation commands:
 7. Calibrate scale after a known move using `c[actual_mm]`.
 8. For EDM simulation:
    - Send `t` with no load.
-   - Send `g` to enable simulation.
+  - Send `g` to enable simulation (this arms motion).
    - Use `x` to inspect current settings.
    - Tune `p`, `v`, and `q` as needed.
+  - If gap states never change under load, toggle `F` to invert the HX signal.
+  - Use `o` to hold position when your algorithm reports completion.
 
 ## Safety notes
 
