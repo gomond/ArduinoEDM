@@ -1,0 +1,190 @@
+[
+  {
+    "added_include_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino"
+  },
+  {
+    "added_include_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA"
+  },
+  {
+    "compile": {
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
+        "-c",
+        "-w",
+        "-Os",
+        "-g3",
+        "-fno-use-cxa-atexit",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-nostdlib",
+        "-DF_CPU=48000000",
+        "-DARDUINO_UNOR4_MINIMA",
+        "-std=gnu++17",
+        "-mcpu=cortex-m4",
+        "-mfloat-abi=hard",
+        "-mfpu=fpv4-sp-d16",
+        "-fsigned-char",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fmessage-length=0",
+        "-fno-builtin",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DARDUINO=10607",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
+        "-DARDUINO_MINIMA",
+        "-DARDUINO_ARCH_RENESAS_UNO",
+        "-DARDUINO_ARCH_RENESAS",
+        "-DARDUINO_FSP",
+        "-D_XOPEN_SOURCE=700",
+        "-mthumb",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
+        "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+        "-o",
+        "nul"
+      ]
+    }
+  },
+  {
+    "missing_include_h": "7semi_HX711.h"
+  },
+  {
+    "added_include_path": "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src"
+  },
+  {
+    "compile": {
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
+        "-c",
+        "-w",
+        "-Os",
+        "-g3",
+        "-fno-use-cxa-atexit",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-nostdlib",
+        "-DF_CPU=48000000",
+        "-DARDUINO_UNOR4_MINIMA",
+        "-std=gnu++17",
+        "-mcpu=cortex-m4",
+        "-mfloat-abi=hard",
+        "-mfpu=fpv4-sp-d16",
+        "-fsigned-char",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fmessage-length=0",
+        "-fno-builtin",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DARDUINO=10607",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
+        "-DARDUINO_MINIMA",
+        "-DARDUINO_ARCH_RENESAS_UNO",
+        "-DARDUINO_ARCH_RENESAS",
+        "-DARDUINO_FSP",
+        "-D_XOPEN_SOURCE=700",
+        "-mthumb",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
+        "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+        "-o",
+        "nul"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src\\7semi_HX711.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\7Semi_HX711\\7semi_HX711.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\7Semi_HX711\\7semi_HX711.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
+        "-c",
+        "-w",
+        "-Os",
+        "-g3",
+        "-fno-use-cxa-atexit",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-nostdlib",
+        "-DF_CPU=48000000",
+        "-DARDUINO_UNOR4_MINIMA",
+        "-std=gnu++17",
+        "-mcpu=cortex-m4",
+        "-mfloat-abi=hard",
+        "-mfpu=fpv4-sp-d16",
+        "-fsigned-char",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fmessage-length=0",
+        "-fno-builtin",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DARDUINO=10607",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
+        "-DARDUINO_MINIMA",
+        "-DARDUINO_ARCH_RENESAS_UNO",
+        "-DARDUINO_ARCH_RENESAS",
+        "-DARDUINO_FSP",
+        "-D_XOPEN_SOURCE=700",
+        "-mthumb",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
+        "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src\\7semi_HX711.cpp",
+        "-o",
+        "nul"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  }
+]

@@ -1,0 +1,84 @@
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\.vscode\\c_cpp_properties.json"
+{
+  "configurations": [
+    {
+      "name": "Arduino",
+      "includePath": [
+        "C:\\Users\\gomond\\Documents\\Arduino\\libraries/**",
+        "C:\\Users\\gomond\\Documents\\Arduino\\Monster_Moto_ENC/**",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino\\tinyusb/**",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino\\api\\deprecated/**",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino\\api\\deprecated-avr-comp/**",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/**",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/**",
+        "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src/**"
+      ],
+      "forcedInclude": [
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino\\Arduino.h"
+      ],
+      "compilerPath": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
+      "compilerArgs": [
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
+        "-c",
+        "-w",
+        "-Os",
+        "-g3",
+        "-fno-use-cxa-atexit",
+        "-fno-rtti",
+        "-fno-exceptions",
+        "-MMD",
+        "-nostdlib",
+        "-DF_CPU=48000000",
+        "-DARDUINO_UNOR4_MINIMA",
+        "-MMD",
+        "-std=gnu++17",
+        "-mcpu=cortex-m4",
+        "-mfloat-abi=hard",
+        "-mfpu=fpv4-sp-d16",
+        "-fsigned-char",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fmessage-length=0",
+        "-fno-builtin",
+        "-DARDUINO=10607",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\Monster_Moto_ENC\\build/Monster_Moto_ENC.ino\"",
+        "-DARDUINO_MINIMA",
+        "-DARDUINO_ARCH_RENESAS_UNO",
+        "-DARDUINO_ARCH_RENESAS",
+        "-DARDUINO_FSP",
+        "-D_XOPEN_SOURCE=700",
+        "-mthumb",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
+        "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\Monster_Moto_ENC\\build\\sketch\\Monster_Moto_ENC.ino.cpp",
+        "-o",
+        "C:\\Users\\gomond\\Documents\\Arduino\\Monster_Moto_ENC\\build\\sketch\\Monster_Moto_ENC.ino.cpp.o"
+      ],
+      "defines": [
+        "F_CPU=48000000",
+        "ARDUINO_UNOR4_MINIMA",
+        "ARDUINO=10607",
+        "PROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\Monster_Moto_ENC\\build/Monster_Moto_ENC.ino\"",
+        "ARDUINO_MINIMA",
+        "ARDUINO_ARCH_RENESAS_UNO",
+        "ARDUINO_ARCH_RENESAS",
+        "ARDUINO_FSP",
+        "_XOPEN_SOURCE=700",
+        "CFG_TUSB_MCU=OPT_MCU_RAXXX",
+        "PROJECT_NAME=\\\"C:\\\\Users\\\\gomond\\\\Documents\\\\Arduino\\\\Monster_Moto_ENC\\\\build/Monster_Moto_ENC.ino\\\"\"",
+        "USBCON"
+      ],
+      "cStandard": "c17",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}
