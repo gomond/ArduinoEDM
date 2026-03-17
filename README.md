@@ -17,7 +17,7 @@ Closed-loop STEP/DIR axis controller for an Arduino UNO R4 (Minima/WiFi), using 
 
 - Board: Arduino UNO R4 Minima or UNO R4 WiFi.
 - Sketch: [ArduinoEDM.ino](ArduinoEDM.ino)
-- HX front-end library: `7semi_HX711` (same backend used by your standalone test sketch)
+- HX front-end library: `7semi_HX711` 
 
 ## Pin map (default)
 
