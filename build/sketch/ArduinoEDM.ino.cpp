@@ -1,12 +1,22 @@
 #include <Arduino.h>
 #line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#include <EEPROM.h>
 #include "7semi_HX711.h"
 
 // --- USER CONFIGURATION ---
 const bool STEP_DIR_SWAP = true;
 const bool ENC_DIR_SWAP = false;
+const bool ENC_HAS_Z = false;  // set true only if encoder index (Z) is physically wired
 const bool ALARM_ACTIVE_LOW = true;
 const bool LIMIT_ACTIVE_LOW = true;
+
+// --- EEPROM Persistence (survives reboots/reflash) ---
+const uint16_t EEPROM_MAGIC = 0xABCD;
+const uint16_t EEPROM_MAGIC_ADDR = 0;
+const uint16_t EEPROM_JAM_THRESH_ADDR = 2;          // int16_t
+const uint16_t EEPROM_SPARK_ENTER_ADDR = 4;        // int16_t
+const uint16_t EEPROM_SHORT_ENTER_ADDR = 6;        // int16_t
+const uint16_t EEPROM_USED = 8;
 
 // --- Hardware Pins (UNO R4 Minima/WiFi) ---
 const int STEP_PIN = 5;
@@ -38,10 +48,19 @@ const long SPEED_RAMP_TICKS = 800;  // decelerate over final travel to reduce ov
 // --- Fault/Stall Checks ---
 const unsigned long STALL_DETECT_MS = 1800;  // no-encoder-motion window before fault
 const unsigned long STALL_ARM_DELAY_MS = 1200;  // grace time after a move command before stall checks arm
+const unsigned long HOME_STALL_DETECT_MS = 350;  // homing-specific encoder stall window
+const unsigned long HOME_STALL_ARM_DELAY_MS = 120;  // grace time before homing stall checks arm
 const unsigned long HOME_TIMEOUT_MS = 45000;
 const float HOME_BACKOFF_MM = 1.0;  // back off switch after homing so normal moves are unblocked
+const unsigned long HOME_JAM_SAMPLE_MS = 15;  // HX711 sample cadence during homing jam checks (80 SPS hardware)
+const unsigned long HOME_JAM_ARM_DELAY_MS = 350;  // wait after homing starts before checking jam threshold
+const uint8_t HOME_JAM_TRIP_SAMPLES = 3;  // require consecutive over-threshold samples to fault
 const float JOG_TEST_MM = 0.50;  // per-command jog distance for safe testing
 const unsigned long JOG_TIMEOUT_MS = 3000;
+
+// --- HX711 Sampling Stability ---
+const unsigned long HX_READ_INTERVAL_MS = 12;  // min interval between HX reads; tuned for 80 SPS HX711 (~12.5 ms/sample)
+const long HX_OUTLIER_ABS_CG = 12000;  // reject single-sample jumps larger than this (centi-g)
 
 // --- EDM Gap Simulation (HX711 + load cell) ---
 const int HX_DOUT_PIN = 10;
@@ -90,9 +109,26 @@ enum GapState {
 bool edmSimEnabled = false;
 bool edmLoadCellReady = false;
 long loadCellTare = 0;
+long loadCellInstantRaw = 0;
+long loadCellInstantDeltaAbs = 0;
 long loadCellRaw = 0;
 float loadCellFiltered = 0.0f;
+long loadCellRawDeltaAbs = 0;
 long loadCellDeltaAbs = 0;
+unsigned long lastHxReadMs = 0;
+bool hxHasLastAcceptedRaw = false;
+long hxLastAcceptedRaw = 0;
+long hxMedianWindow[5] = {0, 0, 0, 0, 0};
+uint8_t hxMedianCount = 0;
+uint8_t hxMedianIndex = 0;
+bool homeJamCheckEnabled = true;
+long homeJamThresholdAbs = 6000;  // centi-g abs delta from tare during homing
+unsigned long homeJamStartMs = 0;
+unsigned long homeJamLastSampleMs = 0;
+uint8_t homeJamOverThresholdCount = 0;
+long homeJamPeakDeltaAbs = 0;
+bool ansiDashboardEnabled = false;
+bool ansiDashboardNeedsClear = false;
 GapState gapState = GAP_OPEN;
 
 bool isLowerLimitActive();
@@ -100,46 +136,55 @@ bool isUpperLimitActive();
 bool isDirectionTowardLower(bool dirCmd);
 bool isDirectionBlockedByLimit(bool dirCmd);
 bool readHxRaw(long &rawValue);
+long medianOf5(long *values, uint8_t count);
+bool refreshHxSample(bool forceRead);
+bool checkHomeJamFault();
+bool checkHomeEncoderStall(unsigned long stageStartMs, long &lastEncoder, unsigned long &lastEncoderMotionMs);
+bool handleHomingSerialAbort();
 void updateLoadCellGapModel();
 void applyEdmGapControl();
 const char* gapStateName();
 void printEdmSettings();
+void renderAnsiDashboard();
+void loadConfigFromEeprom();
+void saveJamThresholdToEeprom();
+void factoryResetEeprom();
 
-#line 106 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 151 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long mmToTicks(float mm);
-#line 110 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 155 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 float ticksToMm(long ticks);
-#line 114 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 159 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long softLimitMinTicks();
-#line 118 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 163 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long softLimitMaxTicks();
-#line 122 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 167 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void setup();
-#line 153 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 202 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void loop();
-#line 226 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 283 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void processSerialCommand();
-#line 543 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 801 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void runStepGenerator(double requestedRate);
-#line 583 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 841 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void homeAxisToIndex();
-#line 733 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1077 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void safeJogTest(float jogMm);
-#line 805 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1149 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void checkGlobalSafety();
-#line 920 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1432 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 bool isAlarmActive();
-#line 950 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1462 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void updateIndexPulse();
-#line 960 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1476 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void stopPulses();
-#line 965 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1482 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void applySoftLimits();
-#line 970 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1487 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void printMenu();
-#line 1012 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 1584 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void readEncoderA();
-#line 106 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
+#line 151 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long mmToTicks(float mm) {
   return (long)(mm * ticksPerMm);
 }
@@ -170,18 +215,22 @@ void setup() {
 
   pinMode(encA, INPUT_PULLUP);
   pinMode(encB, INPUT_PULLUP);
-  pinMode(encZ, INPUT_PULLUP);
+  if (ENC_HAS_Z) {
+    pinMode(encZ, INPUT_PULLUP);
+  }
   attachInterrupt(digitalPinToInterrupt(encA), readEncoderA, RISING);
 
   scale.begin();
   scale.setGain(GAIN_128);
-  scale.setTimeout(1000);
+  scale.setTimeout(20);   // 80 SPS hardware should present data within ~12.5 ms; keep timeout short
   scale.setScale(hx711ScaleFactor);
 
   digitalWrite(STEP_PIN, LOW);
   digitalWrite(DIR_PIN, LOW);
 
   lastMotionMs = millis();
+
+  loadConfigFromEeprom();
 
   Serial.println("\n--- STEP/DIR SERVO READY ---");
   printMenu();
@@ -195,6 +244,7 @@ void loop() {
   updateIndexPulse();
   checkGlobalSafety();
 
+  refreshHxSample(false);  // keep HX pipeline warm regardless of EDM sim mode
   if (edmSimEnabled) {
     updateLoadCellGapModel();
   }
@@ -222,39 +272,46 @@ void loop() {
   static unsigned long lastPrint = 0;
   static unsigned long lastIndexPulseCount = 0;
   if (millis() - lastPrint > 500) {
-    bool zPinHigh = (digitalRead(encZ) == HIGH);
+    bool zPinHigh = ENC_HAS_Z ? (digitalRead(encZ) == HIGH) : false;
     unsigned long pulseCountSnapshot = indexPulseCount;
     bool newIndexEdge = (pulseCountSnapshot != lastIndexPulseCount);
 
-    Serial.print("Pos: ");
-    Serial.print(ticksToMm(encoderCount), 3);
-    Serial.print("mm | Target: ");
-    Serial.print(ticksToMm((long)target), 3);
-    Serial.print("mm | Cmd: ");
-    Serial.print(output, 0);
-    Serial.print(" st/s");
-    Serial.print(" | Zpin: ");
-    Serial.print(zPinHigh ? "HIGH" : "LOW");
-    Serial.print(" | Zedge: ");
-    Serial.print(newIndexEdge ? "HIT" : "-");
-    Serial.print(" | Zcount: ");
-    Serial.print(pulseCountSnapshot);
-    Serial.print(" | LIM L:");
-    Serial.print(isLowerLimitActive() ? "ON" : "off");
-    Serial.print(" U:");
-    Serial.print(isUpperLimitActive() ? "ON" : "off");
-    Serial.print(" | Scale:");
-    Serial.print(ticksPerMm, 3);
-    Serial.print(" t/mm");
-    if (edmSimEnabled) {
-      Serial.print(" | GAP:");
-      Serial.print(gapStateName());
-      Serial.print(" | LC|");
-      Serial.print(loadCellDeltaAbs);
+    if (ansiDashboardEnabled) {
+      renderAnsiDashboard();
+    } else {
+      Serial.print("Pos: ");
+      Serial.print(ticksToMm(encoderCount), 3);
+      Serial.print("mm | Target: ");
+      Serial.print(ticksToMm((long)target), 3);
+      Serial.print("mm | Cmd: ");
+      Serial.print(output, 0);
+      Serial.print(" st/s");
+      Serial.print(" | Zpin: ");
+      if (ENC_HAS_Z) Serial.print(zPinHigh ? "HIGH" : "LOW");
+      else Serial.print("N/A");
+      Serial.print(" | Zedge: ");
+      if (ENC_HAS_Z) Serial.print(newIndexEdge ? "HIT" : "-");
+      else Serial.print("N/A");
+      Serial.print(" | Zcount: ");
+      if (ENC_HAS_Z) Serial.print(pulseCountSnapshot);
+      else Serial.print("N/A");
+      Serial.print(" | LIM L:");
+      Serial.print(isLowerLimitActive() ? "ON" : "off");
+      Serial.print(" U:");
+      Serial.print(isUpperLimitActive() ? "ON" : "off");
+      Serial.print(" | Scale:");
+      Serial.print(ticksPerMm, 3);
+      Serial.print(" t/mm");
+      if (edmSimEnabled) {
+        Serial.print(" | GAP:");
+        Serial.print(gapStateName());
+        Serial.print(" | LC|");
+        Serial.print(loadCellDeltaAbs);
+      }
+      if (systemFault) Serial.print(" | !! FAULT (send 'r') !!");
+      else if (!isEnabled) Serial.print(" | [LOCKED]");
+      Serial.println();
     }
-    if (systemFault) Serial.print(" | !! FAULT (send 'r') !!");
-    else if (!isEnabled) Serial.print(" | [LOCKED]");
-    Serial.println();
     lastIndexPulseCount = pulseCountSnapshot;
     lastPrint = millis();
   }
@@ -286,6 +343,19 @@ void processSerialCommand() {
       isHomed = false;
       indexPulseSeen = false;
       indexPulseCount = 0;
+      edmLoadCellReady = false;
+      loadCellTare = 0;
+      loadCellInstantRaw = 0;
+      loadCellInstantDeltaAbs = 0;
+      loadCellRaw = 0;
+      loadCellFiltered = 0.0f;
+      loadCellRawDeltaAbs = 0;
+      loadCellDeltaAbs = 0;
+      hxHasLastAcceptedRaw = false;
+      hxLastAcceptedRaw = 0;
+      hxMedianCount = 0;
+      hxMedianIndex = 0;
+      lastHxReadMs = 0;
       stopPulses();
       Serial.println(">> Reset complete.");
       printMenu();
@@ -372,16 +442,84 @@ void processSerialCommand() {
       Serial.println(" ticks");
       break;
     }
+    case 'w': {
+      while (Serial.available() > 0 && (Serial.peek() == ' ' || Serial.peek() == '\t')) {
+        Serial.read();
+      }
+
+      if (Serial.available() == 0 || Serial.peek() == '\n' || Serial.peek() == '\r') {
+        Serial.print(">> Homing jam check: ");
+        Serial.print(homeJamCheckEnabled ? "ENABLED" : "DISABLED");
+        Serial.print(" | threshold abs delta: ");
+        Serial.print(homeJamThresholdAbs);
+        Serial.println(" centi-g");
+        break;
+      }
+
+      long threshold = Serial.parseInt();
+      if (threshold <= 0) {
+        homeJamCheckEnabled = false;
+        Serial.println(">> Homing jam check DISABLED");
+      } else {
+        homeJamThresholdAbs = threshold;
+        homeJamCheckEnabled = true;
+        saveJamThresholdToEeprom();
+        Serial.print(">> Homing jam threshold set: abs delta ");
+        Serial.print(homeJamThresholdAbs);
+        Serial.println(" centi-g (enabled) [saved to EEPROM]");
+      }
+      break;
+    }
     case 'x':
       printEdmSettings();
       break;
+    case 'a':
+    case 'A':
+      ansiDashboardEnabled = !ansiDashboardEnabled;
+      ansiDashboardNeedsClear = ansiDashboardEnabled;
+      if (!ansiDashboardEnabled) {
+        Serial.println(">> ANSI dashboard DISABLED (classic scrolling status enabled)");
+      } else {
+        Serial.println(">> ANSI dashboard ENABLED (fixed headings, live values)");
+      }
+      break;
+    case 'n':
+    case 'N':
+      factoryResetEeprom();
+      Serial.println(">> EEPROM factory reset complete. Reboot to load defaults.");
+      break;
     case 't': {
       scale.tare();
-      long rawNow;
-      if (!readHxRaw(rawNow)) rawNow = 0;
-      loadCellTare = rawNow;
-      loadCellRaw = rawNow;
-      loadCellFiltered = (float)rawNow;
+      // Clear HX filter/history so tare uses a fresh, current baseline.
+      hxHasLastAcceptedRaw = false;
+      hxLastAcceptedRaw = 0;
+      hxMedianCount = 0;
+      hxMedianIndex = 0;
+      lastHxReadMs = 0;
+
+      bool gotTareSample = false;
+      for (uint8_t attempt = 0; attempt < 3 && !gotTareSample; attempt++) {
+        if (attempt > 0) delay(20);
+        gotTareSample = refreshHxSample(true);
+      }
+
+      if (!gotTareSample) {
+        loadCellTare = 0;
+        loadCellInstantRaw = 0;
+        loadCellInstantDeltaAbs = 0;
+        loadCellRaw = 0;
+        loadCellFiltered = 0.0f;
+        loadCellRawDeltaAbs = 0;
+        loadCellDeltaAbs = 0;
+        edmLoadCellReady = false;
+        Serial.println(">> Load cell tare requested, but HX sample unavailable right now.");
+        break;
+      }
+
+      loadCellTare = loadCellRaw;
+      loadCellInstantDeltaAbs = 0;
+      loadCellFiltered = (float)loadCellRaw;
+      loadCellRawDeltaAbs = 0;
       loadCellDeltaAbs = 0;
       edmLoadCellReady = true;
       gapState = GAP_OPEN;
@@ -507,18 +645,20 @@ void processSerialCommand() {
     }
     case 'u': {
       long rawNow;
-      if (!readHxRaw(rawNow)) {
+      if (!refreshHxSample(true)) {
         Serial.println("!! HX711 not ready (DOUT high). !!");
         break;
       }
-      loadCellRaw = rawNow;
-      long deltaNow = rawNow - loadCellTare;
       Serial.print(">> HX711 sample (centi-g): ");
-      Serial.print(loadCellRaw);
+      Serial.print(loadCellInstantRaw);
       Serial.print(" | tare: ");
       Serial.print(loadCellTare);
-      Serial.print(" | abs delta: ");
-      Serial.println(labs(deltaNow));
+      Serial.print(" | instant abs delta: ");
+      Serial.print(loadCellInstantDeltaAbs);
+      Serial.print(" | median abs delta: ");
+      Serial.print(loadCellRawDeltaAbs);
+      Serial.print(" | filtered abs delta: ");
+      Serial.println(loadCellDeltaAbs);
       break;
     }
     case 'U': {
@@ -534,22 +674,93 @@ void processSerialCommand() {
           }
         }
 
-        long rawNow;
-        if (readHxRaw(rawNow)) {
-          loadCellRaw = rawNow;
-          long deltaNow = rawNow - loadCellTare;
+        if (refreshHxSample(true)) {
           if (millis() - lastPrintMs >= 100) {
             Serial.print("HX cg:");
-            Serial.print(loadCellRaw);
+            Serial.print(loadCellInstantRaw);
             Serial.print(" tare:");
             Serial.print(loadCellTare);
-            Serial.print(" abs:");
-            Serial.println(labs(deltaNow));
+            Serial.print(" instAbs:");
+            Serial.print(loadCellInstantDeltaAbs);
+            Serial.print(" medAbs:");
+            Serial.print(loadCellRawDeltaAbs);
+            Serial.print(" filtAbs:");
+            Serial.println(loadCellDeltaAbs);
             lastPrintMs = millis();
           }
         }
       }
       Serial.println(">> HX711 stream done.");
+      break;
+    }
+    case 'y': {
+      Serial.println(">> HX711 health sample for 2s...");
+      bool haveStats = false;
+      long minRaw = 0, maxRaw = 0, minAbs = 0, maxAbs = 0;
+      long minInstAbs = 0, maxInstAbs = 0;
+      long minRawAbs = 0, maxRawAbs = 0;
+      long long sumAbs = 0;
+      long long sumInstAbs = 0;
+      long long sumRawAbs = 0;
+      unsigned int samples = 0;
+      unsigned long startMs = millis();
+      while (millis() - startMs < 2000) {
+        if (refreshHxSample(true)) {
+          long absNow = loadCellDeltaAbs;
+          long instAbsNow = loadCellInstantDeltaAbs;
+          long rawAbsNow = loadCellRawDeltaAbs;
+          if (!haveStats) {
+            minRaw = maxRaw = loadCellInstantRaw;
+            minAbs = maxAbs = absNow;
+            minInstAbs = maxInstAbs = instAbsNow;
+            minRawAbs = maxRawAbs = rawAbsNow;
+            haveStats = true;
+          } else {
+            if (loadCellInstantRaw < minRaw) minRaw = loadCellInstantRaw;
+            if (loadCellInstantRaw > maxRaw) maxRaw = loadCellInstantRaw;
+            if (absNow < minAbs) minAbs = absNow;
+            if (absNow > maxAbs) maxAbs = absNow;
+            if (instAbsNow < minInstAbs) minInstAbs = instAbsNow;
+            if (instAbsNow > maxInstAbs) maxInstAbs = instAbsNow;
+            if (rawAbsNow < minRawAbs) minRawAbs = rawAbsNow;
+            if (rawAbsNow > maxRawAbs) maxRawAbs = rawAbsNow;
+          }
+          sumAbs += absNow;
+          sumInstAbs += instAbsNow;
+          sumRawAbs += rawAbsNow;
+          samples++;
+        }
+      }
+
+      if (!haveStats || samples == 0) {
+        Serial.println("!! HX711 health sample failed: no valid data received !!");
+        break;
+      }
+
+      Serial.print(">> HX raw min/max: ");
+      Serial.print(minRaw);
+      Serial.print(" / ");
+      Serial.println(maxRaw);
+      Serial.print(">> HX abs-delta min/max/avg: ");
+      Serial.print(minAbs);
+      Serial.print(" / ");
+      Serial.print(maxAbs);
+      Serial.print(" / ");
+      Serial.println((long)(sumAbs / samples));
+      Serial.print(">> HX instant-abs-delta min/max/avg: ");
+      Serial.print(minInstAbs);
+      Serial.print(" / ");
+      Serial.print(maxInstAbs);
+      Serial.print(" / ");
+      Serial.println((long)(sumInstAbs / samples));
+      Serial.print(">> HX raw-abs-delta min/max/avg: ");
+      Serial.print(minRawAbs);
+      Serial.print(" / ");
+      Serial.print(maxRawAbs);
+      Serial.print(" / ");
+      Serial.println((long)(sumRawAbs / samples));
+      Serial.print(">> Samples: ");
+      Serial.println(samples);
       break;
     }
     case 'j':
@@ -558,6 +769,53 @@ void processSerialCommand() {
     case 'k':
       safeJogTest(-JOG_TEST_MM);
       break;
+    case 'i':
+    case 'I': {
+      // Stepper impulse test: send 50 test pulses downward to verify motor response
+      Serial.println(">> Testing stepper: 50 pulses toward lower...");
+      digitalWrite(DIR_PIN, STEP_DIR_SWAP ? HIGH : LOW);
+      unsigned long pulseGap = (unsigned long)(1000000.0 / 5000.0);  // 5000 steps/sec = 200 µs per step
+      unsigned long lastPulseUs = micros();
+      for (int i = 0; i < 50; i++) {
+        unsigned long nowUs = micros();
+        if (nowUs - lastPulseUs >= pulseGap) {
+          digitalWrite(STEP_PIN, HIGH);
+          delayMicroseconds(STEP_PULSE_US);
+          digitalWrite(STEP_PIN, LOW);
+          lastPulseUs = nowUs;
+        }
+      }
+      Serial.print(">> Test complete. Encoder now at: ");
+      Serial.print(encoderCount);
+      Serial.println(" ticks. (Expected ~50 if wiring OK)");
+      break;
+    }
+    case 'l':
+    case 'L': {
+      // Limit test: read raw pin states continuously for 10 seconds
+      Serial.println(">> Limit test: reading pin states for 10 seconds. Press switch...");
+      unsigned long endTime = millis() + 10000;
+      unsigned long lastPrintMs = 0;
+      while (millis() < endTime) {
+        if (millis() - lastPrintMs >= 500) {
+          int lowerPinState = digitalRead(LOWER_LIMIT_PIN);
+          int upperPinState = digitalRead(UPPER_LIMIT_PIN);
+          bool lowerActive = isLowerLimitActive();
+          bool upperActive = isUpperLimitActive();
+          Serial.print("  LOWER pin=");
+          Serial.print(lowerPinState);
+          Serial.print(" active=");
+          Serial.print(lowerActive ? "YES" : "no");
+          Serial.print("  |  UPPER pin=");
+          Serial.print(upperPinState);
+          Serial.print(" active=");
+          Serial.println(upperActive ? "YES" : "no");
+          lastPrintMs = millis();
+        }
+      }
+      Serial.println(">> Limit test complete.");
+      break;
+    }
     case 'z':
       noInterrupts();
       encoderCount = 0;
@@ -623,6 +881,39 @@ void homeAxisToIndex() {
   stopPulses();
   indexPulseSeen = false;
 
+  homeJamStartMs = millis();
+  homeJamLastSampleMs = 0;
+  homeJamOverThresholdCount = 0;
+  homeJamPeakDeltaAbs = 0;
+
+  // Debug: show limit state at homing start
+  Serial.print(">> Limit state: LOWER=");
+  Serial.print(isLowerLimitActive() ? "ACTIVE" : "inactive");
+  Serial.print(", UPPER=");
+  Serial.println(isUpperLimitActive() ? "ACTIVE" : "inactive");
+
+  if (homeJamCheckEnabled) {
+    // Retry up to 2 times (×20 ms) to bridge the 80 SPS conversion cadence (~12.5 ms/sample).
+    bool gotBaseline = false;
+    for (uint8_t attempt = 0; attempt < 2 && !gotBaseline; attempt++) {
+      if (attempt > 0) delay(20);
+      gotBaseline = refreshHxSample(true);
+    }
+    if (gotBaseline) {
+      // Capture a fresh baseline each homing cycle to avoid stale tare offsets.
+      loadCellTare = loadCellRaw;
+      loadCellInstantDeltaAbs = 0;
+      loadCellFiltered = (float)loadCellRaw;
+      edmLoadCellReady = true;
+      loadCellRawDeltaAbs = 0;
+      loadCellDeltaAbs = 0;
+      Serial.print(">> Home jam baseline set: ");
+      Serial.println(loadCellTare);
+    } else {
+      Serial.println(">> Home jam baseline unavailable (HX711 no sample yet); monitoring continues when data arrives.");
+    }
+  }
+
   // Direction conventions here use the same 'dirUp' sense as isDirectionBlockedByLimit().
   bool dirTowardLower = STEP_DIR_SWAP;
   bool dirAwayFromLower = !dirTowardLower;
@@ -634,10 +925,16 @@ void homeAxisToIndex() {
   digitalWrite(DIR_PIN, dirTowardLower ? HIGH : LOW);
   unsigned long startMs = millis();
   unsigned long lastHomeStepUs = micros();
+  long homeStageLastEncoder = encoderCount;
+  unsigned long homeStageLastMotionMs = startMs;
   while (!systemFault && !isLowerLimitActive() && (millis() - startMs < HOME_TIMEOUT_MS)) {
-    if (Serial.available() > 0 && Serial.read() == 's') {
-      stopPulses();
-      Serial.println(">> Homing aborted.");
+    if (handleHomingSerialAbort()) {
+      return;
+    }
+    if (checkHomeJamFault()) {
+      return;
+    }
+    if (checkHomeEncoderStall(startMs, homeStageLastEncoder, homeStageLastMotionMs)) {
       return;
     }
     if (isAlarmActive()) {
@@ -665,11 +962,24 @@ void homeAxisToIndex() {
     return;
   }
 
+  Serial.println(">> Stage 1 complete: lower limit detected. Backing off...");
+
   // Stage 2: back off until the switch releases.
   digitalWrite(DIR_PIN, dirAwayFromLower ? HIGH : LOW);
   startMs = millis();
   lastHomeStepUs = micros();
+  homeStageLastEncoder = encoderCount;
+  homeStageLastMotionMs = startMs;
   while (!systemFault && isLowerLimitActive() && (millis() - startMs < (HOME_TIMEOUT_MS / 3))) {
+    if (handleHomingSerialAbort()) {
+      return;
+    }
+    if (checkHomeJamFault()) {
+      return;
+    }
+    if (checkHomeEncoderStall(startMs, homeStageLastEncoder, homeStageLastMotionMs)) {
+      return;
+    }
     if (isAlarmActive()) {
       systemFault = true;
       stopPulses();
@@ -695,11 +1005,25 @@ void homeAxisToIndex() {
     return;
   }
 
+  Serial.println(">> Stage 2 complete: switch released. Slow approach...");
+
+
   // Stage 3: slow approach for repeatable home edge.
   digitalWrite(DIR_PIN, dirTowardLower ? HIGH : LOW);
   startMs = millis();
   lastHomeStepUs = micros();
+  homeStageLastEncoder = encoderCount;
+  homeStageLastMotionMs = startMs;
   while (!systemFault && !isLowerLimitActive() && (millis() - startMs < (HOME_TIMEOUT_MS / 2))) {
+    if (handleHomingSerialAbort()) {
+      return;
+    }
+    if (checkHomeJamFault()) {
+      return;
+    }
+    if (checkHomeEncoderStall(startMs, homeStageLastEncoder, homeStageLastMotionMs)) {
+      return;
+    }
     if (isAlarmActive()) {
       systemFault = true;
       stopPulses();
@@ -726,6 +1050,9 @@ void homeAxisToIndex() {
     return;
   }
 
+  Serial.println(">> Stage 3 complete: switch re-engaged. Back off...");
+
+
   // Stage 4: back off a fixed distance so the lower switch is released after homing.
   long backoffSteps = (long)(HOME_BACKOFF_MM * STEPS_PER_MM);
   if (backoffSteps < 1) backoffSteps = 1;
@@ -734,7 +1061,18 @@ void homeAxisToIndex() {
   unsigned long lastBackoffStepUs = micros();
   long stepped = 0;
   startMs = millis();
+  homeStageLastEncoder = encoderCount;
+  homeStageLastMotionMs = startMs;
   while (!systemFault && (stepped < backoffSteps) && (millis() - startMs < (HOME_TIMEOUT_MS / 4))) {
+    if (handleHomingSerialAbort()) {
+      return;
+    }
+    if (checkHomeJamFault()) {
+      return;
+    }
+    if (checkHomeEncoderStall(startMs, homeStageLastEncoder, homeStageLastMotionMs)) {
+      return;
+    }
     if (isAlarmActive()) {
       systemFault = true;
       stopPulses();
@@ -757,6 +1095,12 @@ void homeAxisToIndex() {
   }
   stopPulses();
 
+  Serial.println(">> Stage 4 complete: homing successful.");
+  Serial.print(">> Home jam peak instant abs delta: ");
+  Serial.print(homeJamPeakDeltaAbs);
+  Serial.print(" (threshold ");
+  Serial.print(homeJamThresholdAbs);
+  Serial.println(")");
   // Absolute machine zero is defined at the final homed position after switch release/backoff.
   noInterrupts();
   encoderCount = 0;
@@ -896,7 +1240,12 @@ void checkGlobalSafety() {
 }
 
 bool readHxRaw(long &rawValue) {
-  float weightG = scale.getWeight();
+  // Non-blocking readiness check: DOUT LOW means the chip has a sample waiting.
+  // If DOUT is HIGH, return immediately rather than blocking up to setTimeout ms.
+  if (digitalRead(HX_DOUT_PIN) == HIGH) {
+    return false;
+  }
+  float weightG = scale.getWeight(1);  // single sample; chip already ready so no blocking wait
   if (isnan(weightG) || isinf(weightG)) {
     return false;
   }
@@ -904,22 +1253,185 @@ bool readHxRaw(long &rawValue) {
   return true;
 }
 
-void updateLoadCellGapModel() {
+long medianOf5(long *values, uint8_t count) {
+  long sorted[5] = {0, 0, 0, 0, 0};
+  for (uint8_t i = 0; i < count && i < 5; i++) {
+    sorted[i] = values[i];
+  }
+
+  for (uint8_t i = 1; i < count; i++) {
+    long key = sorted[i];
+    int8_t j = i - 1;
+    while (j >= 0 && sorted[j] > key) {
+      sorted[j + 1] = sorted[j];
+      j--;
+    }
+    sorted[j + 1] = key;
+  }
+
+  if (count == 0) return 0;
+  return sorted[count / 2];
+}
+
+bool refreshHxSample(bool forceRead) {
+  unsigned long nowMs = millis();
+  if (!forceRead && (nowMs - lastHxReadMs < HX_READ_INTERVAL_MS)) {
+    return hxHasLastAcceptedRaw;
+  }
+
   long raw;
   if (!readHxRaw(raw)) {
-    return;
+    return false;
   }
-  loadCellRaw = raw;
+  lastHxReadMs = nowMs;
+
+  loadCellInstantRaw = raw;
+  loadCellInstantDeltaAbs = edmLoadCellReady ? labs(raw - loadCellTare) : 0;
+
+  if (hxHasLastAcceptedRaw && labs(raw - hxLastAcceptedRaw) > HX_OUTLIER_ABS_CG) {
+    // Reject sudden one-shot spikes from the filtered/median path, but keep the
+    // instantaneous sample available so homing jam detection can still react.
+    return true;
+  }
+
+  hxMedianWindow[hxMedianIndex] = raw;
+  hxMedianIndex = (hxMedianIndex + 1) % 5;
+  if (hxMedianCount < 5) hxMedianCount++;
+
+  long medianRaw = medianOf5(hxMedianWindow, hxMedianCount);
+  hxLastAcceptedRaw = medianRaw;
+  hxHasLastAcceptedRaw = true;
+  loadCellRaw = medianRaw;
 
   if (!edmLoadCellReady) {
-    loadCellTare = raw;
-    loadCellFiltered = (float)raw;
+    loadCellTare = medianRaw;
+    loadCellFiltered = (float)medianRaw;
     edmLoadCellReady = true;
   }
 
-  loadCellFiltered = (LOADCELL_ALPHA * (float)raw) + ((1.0f - LOADCELL_ALPHA) * loadCellFiltered);
+  loadCellRawDeltaAbs = labs(medianRaw - loadCellTare);
+  loadCellFiltered = (LOADCELL_ALPHA * (float)medianRaw) + ((1.0f - LOADCELL_ALPHA) * loadCellFiltered);
   long delta = (long)loadCellFiltered - loadCellTare;
   loadCellDeltaAbs = labs(delta);
+  return true;
+}
+
+bool checkHomeJamFault() {
+  if (!homeJamCheckEnabled) {
+    return false;
+  }
+
+  unsigned long nowMs = millis();
+  if (nowMs - homeJamStartMs < HOME_JAM_ARM_DELAY_MS) {
+    return false;
+  }
+
+  if (nowMs - homeJamLastSampleMs < HOME_JAM_SAMPLE_MS) {
+    return false;
+  }
+  homeJamLastSampleMs = nowMs;
+
+  if (!refreshHxSample(false)) {
+    return false;
+  }
+
+  long jamDeltaAbs = loadCellInstantDeltaAbs;
+  if (jamDeltaAbs > homeJamPeakDeltaAbs) {
+    homeJamPeakDeltaAbs = jamDeltaAbs;
+  }
+
+  if (jamDeltaAbs >= homeJamThresholdAbs) {
+    if (homeJamOverThresholdCount < 255) {
+      homeJamOverThresholdCount++;
+    }
+  } else {
+    homeJamOverThresholdCount = 0;
+  }
+
+  if (homeJamOverThresholdCount >= HOME_JAM_TRIP_SAMPLES) {
+    systemFault = true;
+    isEnabled = false;
+    stopPulses();
+    Serial.print("!! HOME JAM: HX711 instant abs delta ");
+    Serial.print(jamDeltaAbs);
+    Serial.print(" >= threshold ");
+    Serial.print(homeJamThresholdAbs);
+    Serial.print(" (for ");
+    Serial.print(homeJamOverThresholdCount);
+    Serial.print(" samples, peak ");
+    Serial.print(homeJamPeakDeltaAbs);
+    Serial.print(")");
+    Serial.println(" !!");
+    return true;
+  }
+
+  return false;
+}
+
+bool checkHomeEncoderStall(unsigned long stageStartMs, long &lastEncoder, unsigned long &lastEncoderMotionMs) {
+  long encNow = encoderCount;
+  unsigned long nowMs = millis();
+
+  if (encNow != lastEncoder) {
+    lastEncoder = encNow;
+    lastEncoderMotionMs = nowMs;
+    return false;
+  }
+
+  if (nowMs - stageStartMs < HOME_STALL_ARM_DELAY_MS) {
+    return false;
+  }
+
+  if (nowMs - lastEncoderMotionMs > HOME_STALL_DETECT_MS) {
+    systemFault = true;
+    isEnabled = false;
+    stopPulses();
+    Serial.print("!! HOME STALL: no encoder movement for ");
+    Serial.print(nowMs - lastEncoderMotionMs);
+    Serial.println(" ms !!");
+    return true;
+  }
+
+  return false;
+}
+
+bool handleHomingSerialAbort() {
+  if (Serial.available() <= 0) {
+    return false;
+  }
+
+  char c = Serial.read();
+  if (c == 's' || c == 'S') {
+    stopPulses();
+    isEnabled = false;
+    Serial.println(">> Homing aborted by STOP.");
+    while (Serial.available() > 0) {
+      Serial.read();
+    }
+    return true;
+  }
+
+  if (c == 'r' || c == 'R') {
+    systemFault = false;
+    isEnabled = false;
+    isHomed = false;
+    indexPulseSeen = false;
+    indexPulseCount = 0;
+    target = encoderCount;
+    stopPulses();
+    Serial.println(">> Reset complete (from homing).\n>> Homing cancelled.");
+    while (Serial.available() > 0) {
+      Serial.read();
+    }
+    return true;
+  }
+
+  return false;
+}
+
+void updateLoadCellGapModel() {
+  // refreshHxSample() is called unconditionally in loop(); data is already current.
+  if (!edmLoadCellReady) return;
 
   switch (gapState) {
     case GAP_OPEN:
@@ -985,6 +1497,10 @@ bool isDirectionBlockedByLimit(bool dirCmd) {
 }
 
 void updateIndexPulse() {
+  if (!ENC_HAS_Z) {
+    return;
+  }
+
   static bool lastZ = false;
   bool zNow = (digitalRead(encZ) == HIGH);
   if (zNow && !lastZ) {
@@ -997,6 +1513,7 @@ void updateIndexPulse() {
 void stopPulses() {
   digitalWrite(STEP_PIN, LOW);
   stepPinHigh = false;
+  output = 0;
 }
 
 void applySoftLimits() {
@@ -1005,7 +1522,58 @@ void applySoftLimits() {
 }
 
 void printMenu() {
-  Serial.println("Commands: 'h' Home | 'm[mm]' Move to mm | 'm[mm],[mm/s]' Move at speed | 'c[actual_mm]' Calibrate scale by travel | 'C[t/mm]' Set axis scale directly | 'f[val]' Set HX711 factor | 'j' Jog +0.50mm | 'k' Jog -0.50mm | 'g' EDM sim on/off | 'd[0|1]' Feed dir (0=UPPER,1=LOWER,toggle if blank) | 'p[se,sx,he,hx]' Thresholds | 'v[f,s,r]' Rates | 'q[steps]' Horizon | 't' Tare | 'u' HX711 sample | 'U' HX711 stream 5s | 'x' EDM status | 's' Stop | 'z' Zero | 'r' Reset");
+  Serial.println("Commands: 'h' Home | 'm[mm]' Move to mm | 'm[mm],[mm/s]' Move at speed | 'c[actual_mm]' Calibrate scale by travel | 'C[t/mm]' Set axis scale directly | 'f[val]' Set HX711 factor | 'j' Jog +0.50mm | 'k' Jog -0.50mm | 'g' EDM sim on/off | 'd[0|1]' Feed dir (0=UPPER,1=LOWER,toggle if blank) | 'p[se,sx,he,hx]' Thresholds | 'v[f,s,r]' Rates | 'q[steps]' Horizon | 'w[val]' Home jam threshold (w0 disable) | 'a' ANSI dashboard on/off | 't' Tare | 'u' HX711 sample | 'U' HX711 stream 5s | 'y' HX health stats | 'x' EDM status | 'i' Stepper test (50 pulses) | 'l' Limit test (10s) | 's' Stop | 'z' Zero | 'r' Reset");
+}
+
+void renderAnsiDashboard() {
+  if (ansiDashboardNeedsClear) {
+    Serial.print("\x1B[2J");  // clear screen
+    ansiDashboardNeedsClear = false;
+  }
+
+  // Home cursor and redraw the same fixed dashboard block each refresh.
+  Serial.print("\x1B[H");
+  Serial.println("=== ArduinoEDM Live Status (ANSI Dashboard) ===");
+  Serial.print("State      : ");
+  if (systemFault) Serial.println("FAULT (send 'r')");
+  else if (!isEnabled) Serial.println("LOCKED");
+  else Serial.println("RUNNING");
+
+  Serial.print("Position   : ");
+  Serial.print(ticksToMm(encoderCount), 3);
+  Serial.println(" mm");
+  Serial.print("Target     : ");
+  Serial.print(ticksToMm((long)target), 3);
+  Serial.println(" mm");
+  Serial.print("Command    : ");
+  Serial.print(output, 0);
+  Serial.println(" st/s");
+  Serial.print("Scale      : ");
+  Serial.print(ticksPerMm, 3);
+  Serial.println(" t/mm");
+
+  Serial.print("Z Pin      : ");
+  if (ENC_HAS_Z) Serial.println((digitalRead(encZ) == HIGH) ? "HIGH" : "LOW");
+  else Serial.println("N/A");
+  Serial.print("Z Count    : ");
+  if (ENC_HAS_Z) Serial.println(indexPulseCount);
+  else Serial.println("N/A");
+  Serial.print("Limit L/U  : ");
+  Serial.print(isLowerLimitActive() ? "ON" : "off");
+  Serial.print(" / ");
+  Serial.println(isUpperLimitActive() ? "ON" : "off");
+
+  Serial.print("EDM Sim    : ");
+  Serial.println(edmSimEnabled ? "ON" : "OFF");
+  Serial.print("Gap State  : ");
+  Serial.println(gapStateName());
+  Serial.print("HX |Delta| : ");
+  Serial.println(loadCellDeltaAbs);
+  Serial.print("HX Raw     : ");
+  Serial.println(loadCellRaw);
+
+  Serial.println("Commands: a=toggle dashboard, s=stop, r=reset, h=home, x=status");
+  Serial.println("---------------------------------------------------------------");
 }
 
 const char* gapStateName() {
@@ -1044,6 +1612,10 @@ void printEdmSettings() {
   Serial.println(loadCellRaw);
   Serial.print("   HX711 factor (units/g): ");
   Serial.println(hx711ScaleFactor, 3);
+  Serial.print("   home jam check: ");
+  Serial.println(homeJamCheckEnabled ? "enabled" : "disabled");
+  Serial.print("   home jam threshold abs delta (centi-g): ");
+  Serial.println(homeJamThresholdAbs);
 }
 
 void readEncoderA() {
@@ -1053,5 +1625,60 @@ void readEncoderA() {
   if (ENC_DIR_SWAP) forward = !forward;
   if (forward) encoderCount++;
   else encoderCount--;
+}
+
+// --- EEPROM Configuration Persistence ---
+
+void loadConfigFromEeprom() {
+  uint16_t magic = 0;
+  EEPROM.get(EEPROM_MAGIC_ADDR, magic);
+  
+  if (magic != EEPROM_MAGIC) {
+    // First boot or corrupted EEPROM; use defaults and save them
+    Serial.println(">> EEPROM not initialized; using defaults.");
+    factoryResetEeprom();
+    return;
+  }
+
+  int16_t val16;
+
+  // Load jam threshold
+  EEPROM.get(EEPROM_JAM_THRESH_ADDR, val16);
+  if (val16 > 0) {
+    homeJamThresholdAbs = val16;
+    Serial.print(">> Loaded jam threshold from EEPROM: ");
+    Serial.print(homeJamThresholdAbs);
+    Serial.println(" centi-g");
+  }
+
+  // Load spark enter threshold
+  EEPROM.get(EEPROM_SPARK_ENTER_ADDR, val16);
+  if (val16 > 0) {
+    gapSparkEnter = val16;
+    Serial.print(">> Loaded gap spark enter from EEPROM: ");
+    Serial.println(gapSparkEnter);
+  }
+
+  // Load short enter threshold
+  EEPROM.get(EEPROM_SHORT_ENTER_ADDR, val16);
+  if (val16 > 0) {
+    gapShortEnter = val16;
+    Serial.print(">> Loaded gap short enter from EEPROM: ");
+    Serial.println(gapShortEnter);
+  }
+}
+
+void saveJamThresholdToEeprom() {
+  // Save magic + threshold
+  EEPROM.put(EEPROM_MAGIC_ADDR, EEPROM_MAGIC);
+  EEPROM.put(EEPROM_JAM_THRESH_ADDR, (int16_t)homeJamThresholdAbs);
+}
+
+void factoryResetEeprom() {
+  // Wipe EEPROM and write defaults
+  EEPROM.put(EEPROM_MAGIC_ADDR, EEPROM_MAGIC);
+  EEPROM.put(EEPROM_JAM_THRESH_ADDR, (int16_t)6000);
+  EEPROM.put(EEPROM_SPARK_ENTER_ADDR, (int16_t)1200);
+  EEPROM.put(EEPROM_SHORT_ENTER_ADDR, (int16_t)3500);
 }
 

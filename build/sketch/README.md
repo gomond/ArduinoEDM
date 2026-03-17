@@ -1,7 +1,16 @@
 #line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\README.md"
 # ArduinoEDM
+Effectively this is an EDM starting point,
+or hardware simulator for building an EDM using an Arduino UNO R4 
 
-Closed-loop STEP/DIR axis controller for an Arduino UNO R4 (Minima/WiFi), using a quadrature scale encoder and optional EDM gap simulation based on an HX711 load-cell interface.
+I plan to make it a fully fledged desktop RAM EDM,
+with a GUI display similar to the one on Andys Machines. 
+Though using the Ben Fleming Power supply.
+Feel free to fork and contribute if you like it. 
+
+Closed-loop STEP/DIR axis controller for an Arduino UNO R4 (Minima/WiFi), 
+using a quadrature scale encoder and optional 
+EDM gap simulation based on an HX711 load-cell interface.
 
 ## What this project does
 
@@ -18,7 +27,7 @@ Closed-loop STEP/DIR axis controller for an Arduino UNO R4 (Minima/WiFi), using 
 
 - Board: Arduino UNO R4 Minima or UNO R4 WiFi.
 - Sketch: [ArduinoEDM.ino](ArduinoEDM.ino)
-- HX front-end library: `7semi_HX711` (same backend used by your standalone test sketch)
+- HX front-end library: `7semi_HX711` 
 
 ## Pin map (default)
 

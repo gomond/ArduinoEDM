@@ -11,7 +11,10 @@
         "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino\\api\\deprecated-avr-comp/**",
         "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/**",
         "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/**",
-        "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src/**"
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src/**",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices/**",
+        "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src/**",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage/**"
       ],
       "forcedInclude": [
         "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino\\Arduino.h"
@@ -55,7 +58,10 @@
         "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
         "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
         "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
         "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
         "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
         "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
         "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
