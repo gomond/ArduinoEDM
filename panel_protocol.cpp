@@ -76,6 +76,7 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     systemFault = false;
     isEnabled = false;
     isHomed = false;
+    edmSimEnabled = false;
     indexPulseSeen = false;
     indexPulseCount = 0;
     edmLoadCellReady = false;
@@ -90,6 +91,12 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     gapSignal = 0;
     edmCycleComplete = false;
     edmShortRetractActive = false;
+    edmShortPauseActive = false;
+    edmShortPauseUntilMs = 0;
+    gapState = GAP_OPEN;
+    target = encoderCount;
+    output = 0.0;
+    commandSpeedLimit = 0.0;
     hxFilterState.hasLastAcceptedRaw = false;
     hxFilterState.lastAcceptedRaw = 0;
     hxFilterState.medianCount = 0;
@@ -121,12 +128,16 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
       if (!edmSimEnabled) {
         commandSpeedLimit = 0.0;
         edmShortRetractActive = false;
+        edmShortPauseActive = false;
+        edmShortPauseUntilMs = 0;
         isEnabled = false;
         stopPulses();
       } else {
         edmCycleComplete = false;
         gapState = GAP_OPEN;
         edmShortRetractActive = false;
+        edmShortPauseActive = false;
+        edmShortPauseUntilMs = 0;
         if (normalizeEdmFeedDirectionForCurrentPosition()) {
           Serial.println(">> EDM feed direction auto-adjusted for current travel limit");
         }
@@ -195,6 +206,8 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     }
     edmCycleComplete = (mode == 1);
     edmShortRetractActive = false;
+    edmShortPauseActive = false;
+    edmShortPauseUntilMs = 0;
     if (edmCycleComplete) {
       target = encoderCount;
       commandSpeedLimit = 0.0;
@@ -314,6 +327,23 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     return true;
   }
 
+  if (op == "SHORT_PAUSE_MS") {
+    if (fieldCount < 3) {
+      sendPanelErrCmd(cmdId.c_str(), op.c_str(), "BAD_ARG", "need SHORT_PAUSE_MS ms");
+      return true;
+    }
+
+    long pauseMs = fields[2].toInt();
+    if (pauseMs < 0 || pauseMs > 2000) {
+      sendPanelErrCmd(cmdId.c_str(), op.c_str(), "OUT_OF_RANGE", "short pause out of range");
+      return true;
+    }
+
+    edmShortPauseMs = (unsigned long)pauseMs;
+    sendPanelAckCmd(cmdId.c_str(), op.c_str());
+    return true;
+  }
+
   if (op == "INVERT_HX") {
     if (fieldCount < 3) {
       sendPanelErrCmd(cmdId.c_str(), op.c_str(), "BAD_ARG", "need INVERT_HX arg 0 or 1");
@@ -364,6 +394,8 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     loadCellSignedDelta = 0;
     gapSignal = 0;
     edmShortRetractActive = false;
+    edmShortPauseActive = false;
+    edmShortPauseUntilMs = 0;
     edmLoadCellReady = true;
     gapState = GAP_OPEN;
     sendPanelAckCmd(cmdId.c_str(), op.c_str());
@@ -405,6 +437,8 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     payload += String(edmRetractPulseTicks);
     payload += ";retractPulseMm=";
     payload += String(ticksToMm(edmRetractPulseTicks), 4);
+    payload += ";shortPauseMs=";
+    payload += String(edmShortPauseMs);
     payload += ";invertHx=";
     payload += String(edmInvertHxSignal ? 1 : 0);
     payload += ";sim=";

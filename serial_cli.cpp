@@ -47,6 +47,7 @@ void processSerialCommand() {
       systemFault = false;
       isEnabled = false;
       isHomed = false;
+      edmSimEnabled = false;
       indexPulseSeen = false;
       indexPulseCount = 0;
       edmLoadCellReady = false;
@@ -61,6 +62,12 @@ void processSerialCommand() {
       gapSignal = 0;
       edmCycleComplete = false;
       edmShortRetractActive = false;
+      edmShortPauseActive = false;
+      edmShortPauseUntilMs = 0;
+      gapState = GAP_OPEN;
+      target = encoderCount;
+      output = 0.0;
+      commandSpeedLimit = 0.0;
       hxFilterState.hasLastAcceptedRaw = false;
       hxFilterState.lastAcceptedRaw = 0;
       hxFilterState.medianCount = 0;
@@ -81,12 +88,16 @@ void processSerialCommand() {
       if (!edmSimEnabled) {
         commandSpeedLimit = 0.0;
         edmShortRetractActive = false;
+        edmShortPauseActive = false;
+        edmShortPauseUntilMs = 0;
         isEnabled = false;
         stopPulses();
       } else {
         edmCycleComplete = false;
         gapState = GAP_OPEN;
         edmShortRetractActive = false;
+        edmShortPauseActive = false;
+        edmShortPauseUntilMs = 0;
         if (normalizeEdmFeedDirectionForCurrentPosition()) {
           Serial.println(">> EDM feed direction auto-adjusted for current travel limit");
         }
@@ -106,6 +117,8 @@ void processSerialCommand() {
     case 'O':
       edmCycleComplete = !edmCycleComplete;
       edmShortRetractActive = false;
+      edmShortPauseActive = false;
+      edmShortPauseUntilMs = 0;
       if (edmCycleComplete) {
         target = encoderCount;
         commandSpeedLimit = 0.0;
@@ -142,13 +155,33 @@ void processSerialCommand() {
         break;
       }
 
+      if (Serial.available() > 0 && (Serial.peek() == 'p' || Serial.peek() == 'P')) {
+        Serial.read();
+        long pauseMs = Serial.parseInt();
+        if (pauseMs < 0 || pauseMs > 2000) {
+          Serial.print(">> Short retract pause: ");
+          Serial.print(edmShortPauseMs);
+          Serial.println(" ms (use bp[0..2000])");
+          break;
+        }
+
+        edmShortPauseMs = (unsigned long)pauseMs;
+        Serial.print(">> Short retract pause set: ");
+        Serial.print(edmShortPauseMs);
+        Serial.println(" ms");
+        break;
+      }
+
       long ticks = Serial.parseInt();
       if (ticks < 1 || ticks > 5000) {
         Serial.print(">> Short retract pulse: ");
         Serial.print(edmRetractPulseTicks);
         Serial.print(" ticks (~");
         Serial.print(ticksToMm(edmRetractPulseTicks), 4);
-        Serial.println(" mm) (use b[1..5000] or br[mm] to change)");
+        Serial.print(" mm)");
+        Serial.print(" | pause: ");
+        Serial.print(edmShortPauseMs);
+        Serial.println(" ms (use b[1..5000], br[mm], or bp[ms] to change)");
         break;
       }
       edmRetractPulseTicks = ticks;
@@ -364,6 +397,8 @@ void processSerialCommand() {
       loadCellSignedDelta = 0;
       gapSignal = 0;
       edmShortRetractActive = false;
+      edmShortPauseActive = false;
+      edmShortPauseUntilMs = 0;
       edmLoadCellReady = true;
       gapState = GAP_OPEN;
       Serial.print(">> Load cell tare set: ");
@@ -718,7 +753,7 @@ void processSerialCommand() {
 }
 
 void printMenu() {
-  Serial.println("Commands: 'h' Home | 'm[mm]' Move to mm | 'm[mm],[mm/s]' Move at speed | 'c[actual_mm]' Calibrate scale by travel | 'C[t/mm]' Set axis scale directly | 'f[val]' Set HX711 factor | 'j' Jog +0.50mm | 'k' Jog -0.50mm | 'g' EDM sim on/off | 'o' EDM cycle complete toggle | 'b[ticks]' or 'br[mm]' Short retract pulse size | 'F' Toggle invert HX signal | 'P0/P1' Panel protocol off/on | 'd[0|1]' Feed dir (0=UPPER,1=LOWER,toggle if blank) | 'p[se,sx,he,hx]' Thresholds | 'v[f,s,r]' Rates | 'q[steps]' Horizon | 'w[val]' Home jam threshold (w0 disable) | 'a' ANSI dashboard on/off | 't' Tare | 'u' HX711 sample | 'U' HX711 stream 5s | 'y' HX health stats | 'x' EDM status | 'i' Stepper test (50 pulses) | 'l' Limit test (10s) | 's' Stop | 'z' Zero | 'r' Reset");
+  Serial.println("Commands: 'h' Home | 'm[mm]' Move to mm | 'm[mm],[mm/s]' Move at speed | 'c[actual_mm]' Calibrate scale by travel | 'C[t/mm]' Set axis scale directly | 'f[val]' Set HX711 factor | 'j' Jog +0.50mm | 'k' Jog -0.50mm | 'g' EDM sim on/off | 'o' EDM cycle complete toggle | 'b[ticks]' or 'br[mm]' Short retract pulse size | 'bp[ms]' Short retract pause | 'F' Toggle invert HX signal | 'P0/P1' Panel protocol off/on | 'd[0|1]' Feed dir (0=UPPER,1=LOWER,toggle if blank) | 'p[se,sx,he,hx]' Thresholds | 'v[f,s,r]' Rates | 'q[steps]' Horizon | 'w[val]' Home jam threshold (w0 disable) | 'a' ANSI dashboard on/off | 't' Tare | 'u' HX711 sample | 'U' HX711 stream 5s | 'y' HX health stats | 'x' EDM status | 'i' Stepper test (50 pulses) | 'l' Limit test (10s) | 's' Stop | 'z' Zero | 'r' Reset");
 }
 
 

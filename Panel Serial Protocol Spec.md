@@ -21,7 +21,8 @@ Implemented now:
 4. Structured `CMD` parser for:
 	- `STOP`, `HOME`, `RESET`, `SIM`, `MOVE`, `GET_STATUS`
 	- `CYCLE_DONE`, `FEED_DIR`, `THRESH`, `RATES`, `HORIZON`
-	- `RETRACT_PULSE`, `INVERT_HX`, `TARE`, `GET_CFG`
+	- `RETRACT_PULSE`, `RETRACT_PULSE_MM`, `SHORT_PAUSE_MS`
+	- `INVERT_HX`, `TARE`, `GET_CFG`
 
 Not implemented yet:
 
@@ -144,8 +145,9 @@ Examples:
 6. `HORIZON,ticks`
 7. `RETRACT_PULSE,ticks`
 8. `RETRACT_PULSE_MM,mm`
-9. `INVERT_HX,0|1`
-10. `TARE`
+9. `SHORT_PAUSE_MS,ms`
+10. `INVERT_HX,0|1`
+11. `TARE`
 
 ### HX711 and diagnostics
 
@@ -192,6 +194,7 @@ Current `GET_CFG` payload keys:
 - `horizon`
 - `retractPulse`
 - `retractPulseMm`
+- `shortPauseMs`
 - `invertHx`
 - `sim`
 - `cycleDone`

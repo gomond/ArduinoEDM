@@ -109,6 +109,8 @@ void updateLoadCellGapModel() {
     long retractTicks = (edmFeedTowardLower ? +edmRetractPulseTicks : -edmRetractPulseTicks);
     edmShortRetractTarget = encoderCount + retractTicks;
     edmShortRetractActive = true;
+    edmShortPauseActive = false;
+    edmShortPauseUntilMs = 0;
   }
 }
 
@@ -119,6 +121,7 @@ void applyEdmGapControl() {
     target = encoderCount;
     commandSpeedLimit = 0.0;
     edmShortRetractActive = false;
+    edmShortPauseActive = false;
     if (!hxStaleWarned) {
       Serial.println("!! EDM sim hold: HX711 data not ready/stale (tare or check HX wiring) !!");
       hxStaleWarned = true;
@@ -131,7 +134,17 @@ void applyEdmGapControl() {
     target = encoderCount;
     commandSpeedLimit = 0.0;
     edmShortRetractActive = false;
+    edmShortPauseActive = false;
     return;
+  }
+
+  if (edmShortPauseActive) {
+    if ((long)(millis() - edmShortPauseUntilMs) < 0) {
+      target = encoderCount;
+      commandSpeedLimit = 0.0;
+      return;
+    }
+    edmShortPauseActive = false;
   }
 
   bool flippedDirection = normalizeEdmFeedDirectionForCurrentPosition();
@@ -152,13 +165,17 @@ void applyEdmGapControl() {
       long contactLevel = (loadCellInstantDeltaAbs > loadCellDeltaAbs) ? loadCellInstantDeltaAbs : loadCellDeltaAbs;
       if (labs(target - encoderCount) <= POSITION_DEADBAND_TICKS || contactLevel <= gapShortExit) {
         edmShortRetractActive = false;
+        if (edmShortPauseMs > 0) {
+          edmShortPauseUntilMs = millis() + edmShortPauseMs;
+          edmShortPauseActive = true;
+        }
       }
       return;
     }
 
-    // Hold after a short retract pulse. The loop then re-approaches and keeps pulsing the surface.
+    // Hold while the contact remains short; when the gap reopens, feed resumes automatically.
     target = encoderCount;
-    commandSpeedLimit = edmSparkRate;
+    commandSpeedLimit = 0.0;
     return;
   }
 
@@ -225,6 +242,10 @@ void printEdmSettings() {
   Serial.println(edmCycleComplete ? "yes" : "no");
   Serial.print("   short retract pulse ticks: ");
   Serial.println(edmRetractPulseTicks);
+  Serial.print("   short retract pulse mm: ");
+  Serial.println(ticksToMm(edmRetractPulseTicks), 4);
+  Serial.print("   short pause after retract (ms): ");
+  Serial.println(edmShortPauseMs);
   Serial.print("   load-cell abs delta: ");
   Serial.println(loadCellDeltaAbs);
   Serial.print("   load-cell sample (centi-g): ");

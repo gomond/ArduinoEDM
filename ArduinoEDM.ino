@@ -112,9 +112,12 @@ long loadCellSignedDelta = 0;
 long gapSignal = 0;
 bool edmInvertHxSignal = true;
 bool edmCycleComplete = false;
-long edmRetractPulseTicks = 40;
+long edmRetractPulseTicks = 530;  // ~10.0 mm at default 53 ticks/mm
 bool edmShortRetractActive = false;
 long edmShortRetractTarget = 0;
+unsigned long edmShortPauseMs = 30;
+bool edmShortPauseActive = false;
+unsigned long edmShortPauseUntilMs = 0;
 HxFilterState hxFilterState = {0, false, 0, {0, 0, 0, 0, 0}, 0, 0};
 bool homeJamCheckEnabled = true;
 long homeJamThresholdAbs = 6000;  // centi-g abs delta from tare during homing
@@ -231,6 +234,8 @@ void loop() {
       isEnabled = false;
       commandSpeedLimit = 0.0;
       edmShortRetractActive = false;
+      edmShortPauseActive = false;
+      edmShortPauseUntilMs = 0;
       if (panelState.heartbeatDisableSim) {
         edmSimEnabled = false;
       }
