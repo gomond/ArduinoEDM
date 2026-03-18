@@ -1,0 +1,19 @@
+dependencies: \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/gifdec.c \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/gifdec.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_fs.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/../lv_conf_kconfig.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lv_conf.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_log.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../stdlib/lv_mem.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../stdlib/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../stdlib/lv_string.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../stdlib/../misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_color.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_assert.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/../stdlib/lv_mem.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_math.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_palette.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/libs/gif/../../misc/lv_color_op.h

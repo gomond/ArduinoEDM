@@ -1,0 +1,22 @@
+dependencies: \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/lv_evdev.c \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/lv_evdev.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/lv_indev.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../core/lv_group.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../core/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../core/../lv_conf_kconfig.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lv_conf.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../core/../misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../core/../misc/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../core/../misc/lv_ll.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/lv_area.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/lv_math.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/lv_timer.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/../tick/lv_tick.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/../tick/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/../tick/../misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/lv_ll.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/lv_event.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/drivers/evdev/../../indev/../misc/lv_array.h
