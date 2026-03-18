@@ -94,4 +94,5 @@ C:\Users\gomond\Documents\Arduino\ArduinoEDM\build\sketch\ArduinoEDM.ino.cpp.o: 
  C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3/variants/MINIMA/includes/ra/fsp/inc/instances/r_flash_lp.h \
  C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3/variants/MINIMA/includes/ra/fsp/inc/api/r_flash_api.h \
  C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3/variants/MINIMA/includes/ra_cfg/fsp_cfg/r_flash_lp_cfg.h \
- C:\Users\gomond\Documents\Arduino\libraries\7Semi_HX711\src/7semi_HX711.h
+ C:\Users\gomond\Documents\Arduino\libraries\7Semi_HX711\src/7semi_HX711.h \
+ C:\Users\gomond\Documents\Arduino\ArduinoEDM\build\sketch\edm_shared.h

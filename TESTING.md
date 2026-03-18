@@ -158,7 +158,7 @@ To verify it works:
    ```
 3. Send `r` to reset, then `h` to re-home before resuming.
 
----
+---q200
 
 ## 8. HX711 load cell
 
