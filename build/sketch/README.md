@@ -174,9 +174,13 @@ EDM simulation commands:
 - `g` Toggle EDM simulation mode on/off.
 - `o` Toggle EDM cycle completion (hold position when complete).
 - `b[ticks]` Set short retract pulse size (ticks).
+- `br[mm]` Set short retract pulse size in millimeters (converted using current scale).
+- `bp[ms]` Set short retract dwell after pulse (`0..2000` ms, default `30`).
 - `F` Toggle HX711 signal inversion for gap detection.
 - `P1` Enable panel protocol mode (machine-readable `STAT` + `ACK/ERR`).
 - `P0` Disable panel protocol mode (return to classic human-readable status lines).
+- Panel op `RETRACT_PULSE_MM` sets retract pulse directly in mm.
+- Panel op `SHORT_PAUSE_MS` sets post-retract dwell directly in ms.
 - `t` Tare load cell baseline.
 - `u` Print one HX711 sample (`centi-g`, `tare`, `abs delta`).
 - `U` Stream HX711 samples for 5 seconds (`s` to stop early).

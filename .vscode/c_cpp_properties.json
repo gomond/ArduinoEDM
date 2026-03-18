@@ -63,9 +63,9 @@
         "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
         "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
         "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
-        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\hx_edm_control.cpp",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
         "-o",
-        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\hx_edm_control.cpp.o"
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.o"
       ],
       "defines": [
         "F_CPU=48000000",
