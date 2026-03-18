@@ -1,0 +1,1 @@
+/usr/bin/cc -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/edm_panel.dir/main.c.o CMakeFiles/edm_panel.dir/edm_serial.c.o CMakeFiles/edm_panel.dir/edm_ui.c.o -o edm_panel  -Wl,-rpath,/Users/gomond/radioconda/lib lib/liblvgl.a /Users/gomond/radioconda/lib/libSDL2main.a /Users/gomond/radioconda/lib/libSDL2-2.0.0.dylib -lpthread -lm

@@ -1,4 +1,4 @@
-#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\Panel Serial Protocol Spec.md"
+#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/Panel Serial Protocol Spec.md"
 # Panel Serial Protocol Spec
 
 ## Purpose

@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/cmake_install.cmake",
+		"/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

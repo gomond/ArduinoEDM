@@ -1,0 +1,11 @@
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/CMakeFiles/edm_panel.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/CMakeFiles/install.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/CMakeFiles/ALL_BUILD.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/CMakeFiles/ZERO_CHECK.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/lvgl/CMakeFiles/lvgl.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/lvgl/CMakeFiles/lvgl_thorvg.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/lvgl/CMakeFiles/lvgl_examples.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/lvgl/CMakeFiles/lvgl_demos.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/lvgl/CMakeFiles/install.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/lvgl/CMakeFiles/ALL_BUILD.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build-xcode/lvgl/CMakeFiles/ZERO_CHECK.dir

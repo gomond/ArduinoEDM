@@ -1,4 +1,4 @@
-#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\hx_edm_control.cpp"
+#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/hx_edm_control.cpp"
 #include "edm_shared.h"
 
 bool readHxRaw(long &rawValue) {

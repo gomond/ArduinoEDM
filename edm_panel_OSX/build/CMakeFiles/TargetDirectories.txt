@@ -1,0 +1,17 @@
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/CMakeFiles/edm_panel.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/CMakeFiles/edit_cache.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/CMakeFiles/rebuild_cache.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/CMakeFiles/list_install_components.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/CMakeFiles/install.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/CMakeFiles/install/local.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/CMakeFiles/install/strip.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/lvgl.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/lvgl_thorvg.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/lvgl_examples.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/lvgl_demos.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/edit_cache.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/rebuild_cache.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/list_install_components.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/install.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/install/local.dir
+/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/build/lvgl/CMakeFiles/install/strip.dir

@@ -1,4 +1,4 @@
-#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\homing_control.cpp"
+#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/homing_control.cpp"
 #include "edm_shared.h"
 
 void homeAxisToIndex() {

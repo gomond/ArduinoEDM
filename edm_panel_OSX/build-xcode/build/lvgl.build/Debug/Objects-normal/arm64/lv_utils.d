@@ -1,0 +1,28 @@
+dependencies: \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/lv_utils.c \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/lv_utils.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../lv_conf_kconfig.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lv_conf.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/lv_draw_buf.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_area.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_math.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_color.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_assert.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_log.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/../stdlib/lv_mem.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/../stdlib/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/../stdlib/lv_string.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/../stdlib/../misc/lv_types.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_palette.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../misc/lv_color_op.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../stdlib/lv_string.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/lv_image_dsc.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/../draw/../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/lv_fs.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/cache/lv_image_cache.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/cache/../../lv_conf_internal.h \
+  /Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lvgl/src/misc/cache/../lv_types.h

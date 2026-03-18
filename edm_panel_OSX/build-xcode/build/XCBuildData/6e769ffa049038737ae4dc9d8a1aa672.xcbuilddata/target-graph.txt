@@ -1,0 +1,6 @@
+Target dependency graph (3 targets)
+Target 'edm_panel' in project 'edm_panel'
+➜ Explicit dependency on target 'lvgl' in project 'edm_panel'
+➜ Explicit dependency on target 'ZERO_CHECK' in project 'edm_panel'
+Target 'ZERO_CHECK' in project 'edm_panel' (no dependencies)
+Target 'lvgl' in project 'edm_panel' (no dependencies)

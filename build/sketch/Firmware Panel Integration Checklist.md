@@ -1,4 +1,4 @@
-#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\Firmware Panel Integration Checklist.md"
+#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/Firmware Panel Integration Checklist.md"
 # Firmware Panel Integration Checklist
 
 ## Goal

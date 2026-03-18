@@ -1,4 +1,4 @@
-#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\panel_protocol.cpp"
+#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/panel_protocol.cpp"
 #include "edm_shared.h"
 
 bool tryHandleStructuredPanelCommand(char firstChar) {
@@ -77,6 +77,7 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     systemFault = false;
     isEnabled = false;
     isHomed = false;
+    edmSimEnabled = false;
     indexPulseSeen = false;
     indexPulseCount = 0;
     edmLoadCellReady = false;
@@ -93,6 +94,10 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     edmShortRetractActive = false;
     edmShortPauseActive = false;
     edmShortPauseUntilMs = 0;
+    gapState = GAP_OPEN;
+    target = encoderCount;
+    output = 0.0;
+    commandSpeedLimit = 0.0;
     hxFilterState.hasLastAcceptedRaw = false;
     hxFilterState.lastAcceptedRaw = 0;
     hxFilterState.medianCount = 0;

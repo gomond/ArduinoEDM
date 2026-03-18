@@ -1,4 +1,4 @@
-#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\Panel UI Wireframe.md"
+#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/Panel UI Wireframe.md"
 # Panel UI Wireframe
 
 ## Overview
