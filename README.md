@@ -58,12 +58,12 @@ EDM gap simulation based on an HX711 load-cell interface.
 
 ```mermaid
 flowchart LR
-  U[Arduino UNO R4\n(Minima/WiFi)]
+  U[Arduino UNO R4<br/>(Minima/WiFi)]
 
   D[Motor Driver / Servo Interface]
-  L1[Lower Limit Switch\nNO to GND]
-  L2[Upper Limit Switch\nNO to GND]
-  E[Linear Scale Encoder\nA/B/Z]
+  L1[Lower Limit Switch<br/>NO to GND]
+  L2[Upper Limit Switch<br/>NO to GND]
+  E[Linear Scale Encoder<br/>A/B/Z]
   H[HX711 Module]
   LC[Load Cell]
   AL[Driver Alarm Output]
