@@ -1,4 +1,4 @@
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/.vscode/arduino.json"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\.vscode\\arduino.json"
 {
   "port": "COM21",
   "output": "build",
@@ -9,7 +9,7 @@
   "configurationRequired": false,
   "compile_profile": "",
   "monitorPortSettings": {
-    "port": "COM3",
+    "port": "COM21",
     "baudRate": 115200,
     "lineEnding": "\r\n",
     "dataBits": 8,

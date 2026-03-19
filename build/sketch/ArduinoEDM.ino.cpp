@@ -1,5 +1,5 @@
 #include <Arduino.h>
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 #include <EEPROM.h>
 #include "7semi_HX711.h"
 #include "edm_shared.h"
@@ -166,19 +166,19 @@ void checkGlobalSafety();
 bool isAlarmActive();
 void readEncoderA();
 
-#line 167 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 167 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long mmToTicks(float mm);
-#line 171 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 171 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 float ticksToMm(long ticks);
-#line 175 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 175 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long softLimitMinTicks();
-#line 179 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 179 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long softLimitMaxTicks();
-#line 183 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 183 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void setup();
-#line 218 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 218 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 void loop();
-#line 167 "/Users/gomond/Documents/GitHub/ArduinoEDM/ArduinoEDM.ino"
+#line 167 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\ArduinoEDM.ino"
 long mmToTicks(float mm) {
   return (long)(mm * ticksPerMm);
 }

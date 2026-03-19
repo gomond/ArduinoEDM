@@ -1,4 +1,4 @@
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/lv_conf.h"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\edm_panel_OSX\\lv_conf.h"
 /**
  * lv_conf.h — LVGL 9 configuration for EDM Panel (Raspberry Pi 4 + SDL2)
  *

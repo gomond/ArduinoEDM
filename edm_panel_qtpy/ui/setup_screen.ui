@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SetupScreen</class>
+ <widget class="QWidget" name="SetupScreen">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Setup Screen</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="leftMargin">
+    <number>8</number>
+   </property>
+   <property name="topMargin">
+    <number>8</number>
+   </property>
+   <property name="rightMargin">
+    <number>8</number>
+   </property>
+   <property name="bottomMargin">
+    <number>8</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_main">
+     <item>
+      <!-- LEFT: Configuration -->
+      <widget class="QGroupBox" name="groupBoxConfig">
+       <property name="title">
+        <string>Configuration</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_config">
+        <item>
+         <widget class="QGroupBox" name="groupBoxThresholds">
+          <property name="title">
+           <string>Thresholds</string>
+          </property>
+          <layout class="QFormLayout" name="formLayout_thresh">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_spark_enter">
+             <property name="text">
+              <string>Spark Enter</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QSpinBox" name="spinBoxSparkEnter">
+             <property name="minimum">
+              <number>-32768</number>
+             </property>
+             <property name="maximum">
+              <number>32767</number>
+             </property>
+             <property name="value">
+              <number>50</number>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_spark_exit">
+             <property name="text">
+              <string>Spark Exit</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QSpinBox" name="spinBoxSparkExit">
+             <property name="value">
+              <number>100</number>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_short_enter">
+             <property name="text">
+              <string>Short Enter</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QSpinBox" name="spinBoxShortEnter">
+             <property name="value">
+              <number>200</number>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_short_exit">
+             <property name="text">
+              <string>Short Exit</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QSpinBox" name="spinBoxShortExit">
+             <property name="value">
+              <number>150</number>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxRates">
+          <property name="title">
+           <string>Rates</string>
+          </property>
+          <layout class="QFormLayout" name="formLayout_rates">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_feed_rate">
+             <property name="text">
+              <string>Feed Rate</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QSpinBox" name="spinBoxFeedRate">
+             <property name="value">
+              <number>500</number>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_spark_rate">
+             <property name="text">
+              <string>Spark Rate</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QSpinBox" name="spinBoxSparkRate">
+             <property name="value">
+              <number>100</number>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_retract_rate">
+             <property name="text">
+              <string>Retract Rate</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QSpinBox" name="spinBoxRetractRate">
+             <property name="value">
+              <number>1000</number>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxMotion">
+          <property name="title">
+           <string>Motion Parameters</string>
+          </property>
+          <layout class="QFormLayout" name="formLayout_motion">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_horizon">
+             <property name="text">
+              <string>Horizon Ticks</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QSpinBox" name="spinBoxHorizon">
+             <property name="value">
+              <number>500</number>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_retract_pulse">
+             <property name="text">
+              <string>Retract Pulse Ticks</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QSpinBox" name="spinBoxRetractPulse">
+             <property name="value">
+              <number>100</number>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxHX">
+          <property name="title">
+           <string>HX711 Settings</string>
+          </property>
+          <layout class="QFormLayout" name="formLayout_hx">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_invert_hx">
+             <property name="text">
+              <string>Invert HX</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QCheckBox" name="checkBoxInvertHX">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_hx_factor">
+             <property name="text">
+              <string>HX Factor</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDoubleSpinBox" name="doubleSpinBoxHXFactor">
+             <property name="value">
+              <double>1.0</double>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer>
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <!-- RIGHT: Recipes -->
+      <widget class="QGroupBox" name="groupBoxRecipes">
+       <property name="title">
+        <string>Recipe Management</string>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout_recipes">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_recipe">
+          <item>
+           <widget class="QLabel" name="label_recipe">
+            <property name="text">
+             <string>Recipe</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboBoxRecipe">
+            <item>
+             <property name="text">
+              <string>Default</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Fine Feed</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>Aggressive</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonLoadRecipe">
+          <property name="minimumHeight">
+           <number>56</number>
+          </property>
+          <property name="text">
+           <string>Load Recipe</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonSaveRecipe">
+          <property name="minimumHeight">
+           <number>56</number>
+          </property>
+          <property name="text">
+           <string>Save Recipe</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonDuplicateRecipe">
+          <property name="minimumHeight">
+           <number>56</number>
+          </property>
+          <property name="text">
+           <string>Duplicate Recipe</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonApplyAll">
+          <property name="minimumHeight">
+           <number>56</number>
+          </property>
+          <property name="text">
+           <string>Apply All Settings</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer>
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

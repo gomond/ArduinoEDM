@@ -1,4 +1,4 @@
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/serial_cli.cpp"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\serial_cli.cpp"
 #include "edm_shared.h"
 
 void processSerialCommand() {

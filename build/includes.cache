@@ -1,19 +1,19 @@
 [
   {
-    "added_include_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino"
+    "added_include_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino"
   },
   {
-    "added_include_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA"
+    "added_include_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA"
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -39,25 +39,25 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -65,17 +65,17 @@
     "missing_include_h": "EEPROM.h"
   },
   {
-    "added_include_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src"
+    "added_include_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src"
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -101,26 +101,26 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -128,17 +128,17 @@
     "missing_include_h": "virtualEEPROM.h"
   },
   {
-    "added_include_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices"
+    "added_include_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices"
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -164,27 +164,27 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -192,17 +192,17 @@
     "missing_include_h": "7semi_HX711.h"
   },
   {
-    "added_include_path": "/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src"
+    "added_include_path": "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src"
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -228,28 +228,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/ArduinoEDM.ino.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\ArduinoEDM.ino.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -258,13 +258,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/homing_control.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/homing_control.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/homing_control.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\homing_control.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\homing_control.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\homing_control.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -290,28 +290,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/homing_control.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\homing_control.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -320,13 +320,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/hx_edm_control.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/hx_edm_control.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/hx_edm_control.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\hx_edm_control.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\hx_edm_control.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\hx_edm_control.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -352,28 +352,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/hx_edm_control.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\hx_edm_control.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -382,13 +382,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/motion_safety.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/motion_safety.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/motion_safety.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\motion_safety.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\motion_safety.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\motion_safety.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -414,28 +414,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/motion_safety.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\motion_safety.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -444,13 +444,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/panel_protocol.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/panel_protocol.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/panel_protocol.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\panel_protocol.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\panel_protocol.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\panel_protocol.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -476,28 +476,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/panel_protocol.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\panel_protocol.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -506,13 +506,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/serial_cli.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/serial_cli.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/serial_cli.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\serial_cli.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\serial_cli.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\serial_cli.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -538,28 +538,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/serial_cli.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\serial_cli.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -568,13 +568,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/status_ui.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/status_ui.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/status_ui.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\status_ui.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\status_ui.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\status_ui.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -600,28 +600,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/GitHub/ArduinoEDM/build/sketch/status_ui.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\sketch\\status_ui.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -630,13 +630,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/BlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/BlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/BlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\BlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\BlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\BlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -662,28 +662,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/BlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\BlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -692,13 +692,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/BufferedBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/BufferedBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/BufferedBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\BufferedBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\BufferedBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\BufferedBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -724,28 +724,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/BufferedBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\BufferedBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -754,13 +754,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ChainingBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ChainingBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ChainingBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ChainingBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ChainingBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ChainingBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -786,28 +786,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ChainingBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ChainingBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -816,13 +816,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/CodeFlashBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/CodeFlashBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/CodeFlashBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\CodeFlashBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\CodeFlashBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\CodeFlashBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -848,28 +848,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/CodeFlashBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\CodeFlashBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -878,13 +878,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/DataFlashBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/DataFlashBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/DataFlashBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\DataFlashBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\DataFlashBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\DataFlashBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -910,28 +910,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/DataFlashBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\DataFlashBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -940,13 +940,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ExhaustibleBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ExhaustibleBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ExhaustibleBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ExhaustibleBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ExhaustibleBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ExhaustibleBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -972,28 +972,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ExhaustibleBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ExhaustibleBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1002,13 +1002,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/FlashSimBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/FlashSimBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/FlashSimBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\FlashSimBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\FlashSimBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\FlashSimBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1034,28 +1034,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/FlashSimBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\FlashSimBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1064,13 +1064,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/HeapBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/HeapBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/HeapBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\HeapBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\HeapBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\HeapBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1096,28 +1096,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/HeapBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\HeapBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1126,13 +1126,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/MBRBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/MBRBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/MBRBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\MBRBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\MBRBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\MBRBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1158,28 +1158,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/MBRBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\MBRBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1188,13 +1188,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ObservingBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ObservingBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ObservingBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ObservingBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ObservingBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ObservingBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1220,28 +1220,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ObservingBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ObservingBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1250,13 +1250,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/QSPIFlashBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/QSPIFlashBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/QSPIFlashBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1282,28 +1282,28 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/QSPIFlashBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1311,17 +1311,17 @@
     "missing_include_h": "storage_retarget.h"
   },
   {
-    "added_include_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage"
+    "added_include_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage"
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/QSPIFlashBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/QSPIFlashBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/QSPIFlashBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1347,29 +1347,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/QSPIFlashBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\QSPIFlashBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1378,13 +1378,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ReadOnlyBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ReadOnlyBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/ReadOnlyBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ReadOnlyBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ReadOnlyBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\ReadOnlyBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1410,29 +1410,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/ReadOnlyBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\ReadOnlyBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1441,13 +1441,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/SDCardBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/SDCardBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/SDCardBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\SDCardBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\SDCardBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\SDCardBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1473,29 +1473,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/SDCardBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\SDCardBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1504,13 +1504,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/SlicingBlockDevice.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/SlicingBlockDevice.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/SlicingBlockDevice.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\SlicingBlockDevice.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\SlicingBlockDevice.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\SlicingBlockDevice.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1536,29 +1536,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/SlicingBlockDevice.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\SlicingBlockDevice.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1567,13 +1567,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/virtualEEPROM.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/virtualEEPROM.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/BlockDevices/virtualEEPROM.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\virtualEEPROM.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\virtualEEPROM.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\BlockDevices\\virtualEEPROM.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1599,29 +1599,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices/virtualEEPROM.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices\\virtualEEPROM.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1630,13 +1630,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src/7semi_HX711.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/7Semi_HX711/7semi_HX711.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/7Semi_HX711/7semi_HX711.cpp.d"
+      "source_path": "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src\\7semi_HX711.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\7Semi_HX711\\7semi_HX711.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\7Semi_HX711\\7semi_HX711.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1662,29 +1662,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src/7semi_HX711.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src\\7semi_HX711.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1693,13 +1693,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/Dir.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/Dir.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/Dir.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\Dir.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\Dir.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\Dir.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1725,29 +1725,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/Dir.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\Dir.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1756,13 +1756,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/File.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/File.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/File.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\File.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\File.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\File.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1788,29 +1788,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/File.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\File.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1819,13 +1819,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileBase.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileBase.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileBase.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileBase.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileBase.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileBase.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1851,29 +1851,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileBase.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileBase.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1882,13 +1882,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileHandle.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileHandle.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileHandle.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileHandle.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileHandle.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileHandle.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1914,29 +1914,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileHandle.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileHandle.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -1945,13 +1945,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FilePath.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FilePath.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FilePath.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FilePath.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FilePath.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FilePath.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -1977,29 +1977,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FilePath.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FilePath.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -2008,13 +2008,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileSystem.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileSystem.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileSystem.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileSystem.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileSystem.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileSystem.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -2040,29 +2040,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileSystem.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileSystem.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -2071,13 +2071,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileSystemHandle.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileSystemHandle.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/FileSystemHandle.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileSystemHandle.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileSystemHandle.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\FileSystemHandle.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -2103,29 +2103,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/FileSystemHandle.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\FileSystemHandle.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -2134,13 +2134,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/storage_common.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/storage_common.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/storage_common.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\storage_common.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\storage_common.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\storage_common.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -2166,29 +2166,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/storage_common.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\storage_common.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },
@@ -2197,13 +2197,13 @@
   },
   {
     "compile": {
-      "source_path": "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/storage_retarget.cpp",
-      "object_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/storage_retarget.cpp.o",
-      "depfile_path": "/Users/gomond/Documents/GitHub/ArduinoEDM/build/libraries/Storage/storage_retarget.cpp.d"
+      "source_path": "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\storage_retarget.cpp",
+      "object_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\storage_retarget.cpp.o",
+      "depfile_path": "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build\\libraries\\Storage\\storage_retarget.cpp.d"
     },
     "compile_task": {
       "args": [
-        "/Users/gomond/Library/Arduino15/packages/arduino/tools/arm-none-eabi-gcc/7-2017q4/bin/arm-none-eabi-g++",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\tools\\arm-none-eabi-gcc\\7-2017q4/bin/arm-none-eabi-g++",
         "-c",
         "-w",
         "-Os",
@@ -2229,29 +2229,29 @@
         "-E",
         "-CC",
         "-DARDUINO=10607",
-        "-DPROJECT_NAME=\"/Users/gomond/Documents/GitHub/ArduinoEDM/build/ArduinoEDM.ino\"",
+        "-DPROJECT_NAME=\"C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\build/ArduinoEDM.ino\"",
         "-DARDUINO_MINIMA",
         "-DARDUINO_ARCH_RENESAS_UNO",
         "-DARDUINO_ARCH_RENESAS",
         "-DARDUINO_FSP",
         "-D_XOPEN_SOURCE=700",
         "-mthumb",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/defines.txt",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/defines.txt",
         "-DCFG_TUSB_MCU=OPT_MCU_RAXXX",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/api/deprecated-avr-comp",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/EEPROM/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/BlockDevices",
-        "-I/Users/gomond/Documents/Arduino/libraries/7Semi_HX711/src",
-        "-I/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage",
-        "-iprefix/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3",
-        "@/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/includes.txt",
-        "/Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/libraries/Storage/storage_retarget.cpp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/tinyusb",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino/api/deprecated-avr-comp",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\cores\\arduino",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\EEPROM\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\BlockDevices",
+        "-IC:\\Users\\gomond\\Documents\\Arduino\\libraries\\7Semi_HX711\\src",
+        "-IC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage",
+        "-iprefixC:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3",
+        "@C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\variants\\MINIMA/includes.txt",
+        "C:\\Users\\gomond\\AppData\\Local\\Arduino15\\packages\\arduino\\hardware\\renesas_uno\\1.5.3\\libraries\\Storage\\storage_retarget.cpp",
         "-o",
-        "/dev/null"
+        "nul"
       ]
     }
   },

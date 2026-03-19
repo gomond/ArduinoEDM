@@ -1,4 +1,4 @@
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/status_ui.cpp"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\status_ui.cpp"
 #include "edm_shared.h"
 
 void renderAnsiDashboard() {

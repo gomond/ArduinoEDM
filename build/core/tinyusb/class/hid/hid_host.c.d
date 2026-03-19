@@ -1,6 +1,6 @@
-/Users/gomond/Documents/GitHub/ArduinoEDM/build/core/tinyusb/class/hid/hid_host.c.o: \
- /Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb/class/hid/hid_host.c \
- /Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb/tusb_option.h \
- /Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb/common/tusb_compiler.h \
- /Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/variants/MINIMA/tusb_config.h \
- /Users/gomond/Library/Arduino15/packages/arduino/hardware/renesas_uno/1.5.3/cores/arduino/tinyusb/common/tusb_mcu.h
+C:\Users\gomond\Documents\Arduino\ArduinoEDM\build\core\tinyusb\class\hid\hid_host.c.o: \
+ C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3\cores\arduino\tinyusb\class\hid\hid_host.c \
+ C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3\cores\arduino/tinyusb/tusb_option.h \
+ C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3\cores\arduino/tinyusb/common/tusb_compiler.h \
+ C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3\variants\MINIMA/tusb_config.h \
+ C:\Users\gomond\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\1.5.3\cores\arduino/tinyusb/common/tusb_mcu.h

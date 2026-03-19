@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>RunScreen</class>
+ <widget class="QWidget" name="RunScreen">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Run Screen</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="leftMargin">
+    <number>8</number>
+   </property>
+   <property name="topMargin">
+    <number>8</number>
+   </property>
+   <property name="rightMargin">
+    <number>8</number>
+   </property>
+   <property name="bottomMargin">
+    <number>8</number>
+   </property>
+   <item>
+    <!-- LEFT COLUMN: Controls -->
+    <widget class="QGroupBox" name="groupBoxControls">
+     <property name="title">
+      <string>Controls</string>
+     </property>
+     <property name="minimumWidth">
+      <number>500</number>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_Controls">
+      <item>
+       <layout class="QHBoxLayout" name="layoutStartEDM">
+        <item>
+         <widget class="QLabel" name="labelStartEDM">
+          <property name="text">
+           <string>Start EDM</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_1">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="checkBoxStartEDM">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layoutSimCycle">
+        <item>
+         <widget class="QGroupBox" name="groupBoxSim">
+          <property name="title">
+           <string>Sim</string>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayoutSim">
+           <item>
+            <widget class="QCheckBox" name="checkBoxSim">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_sim">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBoxCycleDone">
+          <property name="title">
+           <string>Cycle Done</string>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayoutCycleDone">
+           <item>
+            <widget class="QCheckBox" name="checkBoxCycleDone">
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_cycle_done">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layoutFeedDirection">
+        <item>
+         <widget class="QLabel" name="labelFeedDir">
+          <property name="text">
+           <string>Feed Direction</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer_feed">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QComboBox" name="comboBoxFeedDir">
+          <property name="minimumWidth">
+           <number>180</number>
+          </property>
+          <item>
+           <property name="text">
+            <string>↓ Toward Lower</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>↑ Toward Upper</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupBoxChart">
+        <property name="title">
+         <string>Gap Signal Trend (60 sec)</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayoutChart">
+         <item>
+          <widget class="QWidget" name="chartContainer" native="true">
+           <property name="minimumHeight">
+            <number>140</number>
+           </property>
+           <property name="styleSheet">
+            <string>background-color: #0F3460; border-radius: 8px;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="layoutJog">
+        <item>
+         <widget class="QPushButton" name="pushButtonJogUp">
+          <property name="minimumHeight">
+           <number>56</number>
+          </property>
+          <property name="text">
+           <string>↑ Jog Up</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButtonJogDown">
+          <property name="minimumHeight">
+           <number>56</number>
+          </property>
+          <property name="text">
+           <string>↓ Jog Down</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButtonTare">
+        <property name="minimumHeight">
+         <number>56</number>
+        </property>
+        <property name="text">
+         <string>Tare HX711</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="groupBoxIndicators">
+        <property name="title">
+         <string>Status Indicators</string>
+        </property>
+        <layout class="QGridLayout" name="gridLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="labelLimL">
+           <property name="text">
+            <string>● Lim L</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="labelLimU">
+           <property name="text">
+            <string>● Lim U</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="labelAlarm">
+           <property name="text">
+            <string>● Alarm</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="labelFault">
+           <property name="text">
+            <string>● Fault</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="labelLocked">
+           <property name="text">
+            <string>● Locked</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLabel" name="labelSim">
+           <property name="text">
+            <string>● Sim</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <spacer name="verticalSpacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <!-- RIGHT COLUMN: Telemetry -->
+    <widget class="QGroupBox" name="groupBoxTelemetry">
+     <property name="title">
+      <string>Telemetry</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_Telemetry">
+      <item>
+       <layout class="QFormLayout" name="formLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="label_pos_title">
+          <property name="text">
+           <string>Position (mm)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="label_pos_value">
+          <property name="text">
+           <string>---</string>
+          </property>
+          <property name="objectName">
+           <string>value</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="label_target_title">
+          <property name="text">
+           <string>Target (mm)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="label_target_value">
+          <property name="text">
+           <string>---</string>
+          </property>
+          <property name="objectName">
+           <string>value</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="label_sps_title">
+          <property name="text">
+           <string>Speed (steps/s)</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLabel" name="label_sps_value">
+          <property name="text">
+           <string>---</string>
+          </property>
+          <property name="objectName">
+           <string>value</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="label_gap_state_title">
+          <property name="text">
+           <string>Gap State</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLabel" name="label_gap_state_value">
+          <property name="text">
+           <string>---</string>
+          </property>
+          <property name="objectName">
+           <string>value</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="label_gap_signal_title">
+          <property name="text">
+           <string>Gap Signal</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QLabel" name="label_gap_signal_value">
+          <property name="text">
+           <string>---</string>
+          </property>
+          <property name="objectName">
+           <string>value</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0">
+         <widget class="QLabel" name="label_hx_delta_title">
+          <property name="text">
+           <string>HX Delta</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QLabel" name="label_hx_delta_value">
+          <property name="text">
+           <string>---</string>
+          </property>
+          <property name="objectName">
+           <string>value</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer>
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

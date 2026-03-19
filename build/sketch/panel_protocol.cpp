@@ -1,4 +1,4 @@
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/panel_protocol.cpp"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\panel_protocol.cpp"
 #include "edm_shared.h"
 
 bool tryHandleStructuredPanelCommand(char firstChar) {
@@ -191,6 +191,47 @@ bool tryHandleStructuredPanelCommand(char firstChar) {
     Serial.print(">> Move target: ");
     Serial.print(mm, 2);
     Serial.println(" mm");
+    sendPanelAckCmd(cmdId.c_str(), op.c_str());
+    return true;
+  }
+
+  if (op == "JOG") {
+    if (fieldCount < 3 || fields[2].length() == 0) {
+      sendPanelErrCmd(cmdId.c_str(), op.c_str(), "BAD_ARG", "need JOG delta_mm");
+      return true;
+    }
+
+    float jogMm = fields[2].toFloat();
+    if (jogMm == 0.0f) {
+      sendPanelErrCmd(cmdId.c_str(), op.c_str(), "BAD_ARG", "JOG delta must be non-zero");
+      return true;
+    }
+
+    long requestedTarget = encoderCount + mmToTicks(jogMm);
+    if (requestedTarget < softLimitMinTicks() || requestedTarget > softLimitMaxTicks()) {
+      sendPanelErrCmd(cmdId.c_str(), op.c_str(), "OUT_OF_RANGE", "jog blocked by soft limits");
+      return true;
+    }
+
+    commandSpeedLimit = 0.0;
+    if (fieldCount >= 4 && fields[3].length() > 0) {
+      float speedMmPerSec = fields[3].toFloat();
+      if (speedMmPerSec <= 0.0f) {
+        sendPanelErrCmd(cmdId.c_str(), op.c_str(), "BAD_ARG", "JOG speed must be > 0");
+        return true;
+      }
+      commandSpeedLimit = (double)speedMmPerSec * STEPS_PER_MM;
+      if (commandSpeedLimit > MAX_STEP_RATE) commandSpeedLimit = MAX_STEP_RATE;
+    }
+
+    target = requestedTarget;
+    lastMoveStartTicks = encoderCount;
+    hasMoveForCalibration = true;
+    lastEncoderForStall = encoderCount;
+    lastMotionMs = millis();
+    motionCommandStartedMs = lastMotionMs;
+    isEnabled = true;
+
     sendPanelAckCmd(cmdId.c_str(), op.c_str());
     return true;
   }

@@ -1,4 +1,4 @@
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_RPI/README.md"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\edm_panel_RPI\\README.md"
 # EDM Panel — LVGL UI for Raspberry Pi 4
 
 Operator touchscreen panel for **ArduinoEDM**, built with

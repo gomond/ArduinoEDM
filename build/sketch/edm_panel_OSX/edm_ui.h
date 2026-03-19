@@ -1,4 +1,4 @@
-#line 1 "/Users/gomond/Documents/GitHub/ArduinoEDM/edm_panel_OSX/edm_ui.h"
+#line 1 "C:\\Users\\gomond\\Documents\\Arduino\\ArduinoEDM\\edm_panel_OSX\\edm_ui.h"
 /**
  * edm_ui.h — LVGL UI public interface for EDM Panel
  */
