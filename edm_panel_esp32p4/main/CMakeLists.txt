@@ -1,0 +1,17 @@
+idf_component_register(
+    SRCS
+        main.c
+        edm_ui.c
+        edm_transport.c
+    INCLUDE_DIRS
+        .
+    REQUIRES
+        lvgl
+        esp_driver_uart
+        esp_timer
+        esp_common
+        esp_system
+        nvs_flash
+        esp_hw_support
+        freertos
+)
