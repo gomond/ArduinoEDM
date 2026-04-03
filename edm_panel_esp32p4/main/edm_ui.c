@@ -22,6 +22,7 @@
 
 #include "lvgl.h"
 
+#include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -352,7 +353,6 @@ static void svc_uart_apply_cb(lv_event_t *e)
 
     edm_transport_cfg_t cfg;
     edm_transport_get_config(&cfg);
-    char buf[24];
 
     cfg.uart_num = (uart_port_t)atoi(lv_textarea_get_text(g_svc_uart_ta));
     cfg.tx_pin = atoi(lv_textarea_get_text(g_svc_tx_ta));
@@ -806,6 +806,7 @@ static void build_service_screen(lv_obj_t *tab)
 
     edm_transport_cfg_t cfg;
     edm_transport_get_config(&cfg);
+    char buf[24];
 
     /* Manual command console */
     lv_obj_t *cmd_title = lv_label_create(tab);
@@ -1207,7 +1208,7 @@ void ui_add_event(const edm_evt_t *evt)
     int row = g_evt_row + 1;
 
     char ts[16];
-    snprintf(ts, sizeof(ts), "%u", evt->ts_ms);
+    snprintf(ts, sizeof(ts), "%" PRIu32, evt->ts_ms);
 
     lv_table_set_cell_value(g_evt_table, (uint16_t)row, 0, ts);
     lv_table_set_cell_value(g_evt_table, (uint16_t)row, 1,
