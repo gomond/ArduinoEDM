@@ -1,3 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
+# Tell LVGL to locate lv_conf.h via the normal include path (main/ is in INCLUDE_DIRS)
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DLV_CONF_INCLUDE_SIMPLE")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DLV_CONF_INCLUDE_SIMPLE")
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(edm_panel_esp32p4)
