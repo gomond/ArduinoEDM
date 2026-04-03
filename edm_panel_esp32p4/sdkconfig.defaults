@@ -1,0 +1,14 @@
+# sdkconfig.defaults — default Kconfig values for edm_panel_esp32p4
+#
+# These options are applied when sdkconfig does not yet contain them
+# (e.g. on a fresh build after cloning).  Delete sdkconfig and rebuild
+# if you need to pick up changes made here after an existing build.
+
+# ---------------------------------------------------------------------------
+# LVGL font sizes required by the EDM panel UI
+# ---------------------------------------------------------------------------
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_FONT_MONTSERRAT_24=y
+CONFIG_LV_FONT_MONTSERRAT_32=y
