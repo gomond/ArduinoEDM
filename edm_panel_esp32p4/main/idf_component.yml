@@ -7,3 +7,5 @@ dependencies:
     path: ../components/esp32_p4_function_ev_board
   espressif/esp_lvgl_port:
     version: "*"
+  espressif/usb_host_cdc_acm:
+    version: "^2.3.0"

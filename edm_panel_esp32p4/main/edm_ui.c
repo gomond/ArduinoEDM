@@ -125,13 +125,24 @@ static void refresh_service_info(void)
         conn_str = "Link Lost";
     }
 
-    lv_label_set_text_fmt(g_svc_info,
-        "Protocol: ArduinoEDM Panel v1\n"
-        "UART:     %d\n"
-        "TX/RX:    %d / %d\n"
-        "Baud:     %d\n"
-        "Status:   %s",
-        (int)cfg.uart_num, cfg.tx_pin, cfg.rx_pin, cfg.baud, conn_str);
+    if (cfg.use_usb_host) {
+        lv_label_set_text_fmt(g_svc_info,
+            "Protocol: ArduinoEDM Panel v1\n"
+            "Link:     USB1 Host CDC\n"
+            "VID/PID:  %04X / %04X (0=ANY)\n"
+            "IF:       %u\n"
+            "Status:   %s",
+            (unsigned)cfg.usb_vid, (unsigned)cfg.usb_pid, (unsigned)cfg.usb_interface_idx, conn_str);
+    } else {
+        lv_label_set_text_fmt(g_svc_info,
+            "Protocol: ArduinoEDM Panel v1\n"
+            "Link:     UART\n"
+            "UART:     %d\n"
+            "TX/RX:    %d / %d\n"
+            "Baud:     %d\n"
+            "Status:   %s",
+            (int)cfg.uart_num, cfg.tx_pin, cfg.rx_pin, cfg.baud, conn_str);
+    }
 }
 
 /* Jog state */
@@ -402,6 +413,12 @@ static void svc_uart_apply_cb(lv_event_t *e)
 
     edm_transport_cfg_t cfg;
     edm_transport_get_config(&cfg);
+
+    if (cfg.use_usb_host) {
+        lv_label_set_text(g_svc_uart_status, "USB host mode active; UART apply disabled");
+        lv_obj_set_style_text_color(g_svc_uart_status, COL(C_MUTED), 0);
+        return;
+    }
 
     cfg.tx_pin = atoi(lv_textarea_get_text(g_svc_tx_ta));
     cfg.rx_pin = atoi(lv_textarea_get_text(g_svc_rx_ta));

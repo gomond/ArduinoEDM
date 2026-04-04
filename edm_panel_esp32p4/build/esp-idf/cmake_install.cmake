@@ -609,6 +609,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/main/cmake_install.cmake")
 endif()
 

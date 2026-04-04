@@ -24,6 +24,10 @@ static const char *TAG = "edm_panel";
 #define EDM_UART_RX_PIN 38
 #endif
 
+#ifndef EDM_TRANSPORT_USE_USB_HOST
+#define EDM_TRANSPORT_USE_USB_HOST 1
+#endif
+
 static void stat_refresh_timer_cb(lv_timer_t *t)
 {
     (void)t;
@@ -65,6 +69,10 @@ void app_main(void)
         .tx_pin = EDM_UART_TX_PIN,
         .rx_pin = EDM_UART_RX_PIN,
         .baud = 115200,
+        .use_usb_host = (EDM_TRANSPORT_USE_USB_HOST != 0),
+        .usb_vid = 0,
+        .usb_pid = 0,
+        .usb_interface_idx = 0,
     };
 
     esp_err_t err = edm_transport_start(&transport_cfg);

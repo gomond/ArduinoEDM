@@ -15,6 +15,15 @@ This target ports the EDM panel behavior from the Python Qt app to an LVGL C fir
 4. This project uses I2C bus 1 (`CONFIG_BSP_I2C_NUM=1`), with `SDA1/SCL1` shared by touch + RTC.
 5. Run `idf.py set-target esp32p4 build flash monitor`.
 
+## Transport Mode (USB1 vs UART)
+
+- Default is USB1 host CDC mode (`EDM_TRANSPORT_USE_USB_HOST=1` in `main/main.c`).
+- This is intended for native USB devices like Arduino Uno R4 Minima.
+- To force legacy UART transport instead, set `EDM_TRANSPORT_USE_USB_HOST` to `0`.
+
+USB1 mode uses the same line protocol (`P1`, `HB`, `CMD`, `STAT`, `EVT`) over CDC.
+The panel auto-sends `P1` until `STAT` is received.
+
 ## GPIO Pin Configuration
 
 ### Active Pins (Currently Used & Verified)

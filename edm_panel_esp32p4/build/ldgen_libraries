@@ -183,5 +183,7 @@ C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/esp
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__esp_lcd_ek79007/libespressif__esp_lcd_ek79007.a
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__esp_lcd_ili9881c/libespressif__esp_lcd_ili9881c.a
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__esp_lcd_touch_gt911/libespressif__esp_lcd_touch_gt911.a
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/libespressif__usb_host_cdc_acm.a
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/main/libmain.a
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/esp32_p4_function_ev_board/libesp32_p4_function_ev_board.a
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/libespressif__usb_host_cdc_acm.a

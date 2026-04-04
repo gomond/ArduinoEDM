@@ -12,6 +12,10 @@ typedef struct {
     int tx_pin;
     int rx_pin;
     int baud;
+    bool use_usb_host;
+    uint16_t usb_vid;
+    uint16_t usb_pid;
+    uint8_t usb_interface_idx;
 } edm_transport_cfg_t;
 
 esp_err_t edm_transport_start(const edm_transport_cfg_t *cfg);

@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "edm_panel_esp32p4",
+			"path": "."
+		},
+		{
+			"name": "lvgl_demo_v9",
+			"path": "../../../../Downloads/JC8012P4A1C_I_W_Y/JC8012P4A1C_I_W_Y/1-Demo/idf-examples/lvgl_demo_v9"
+		}
+	],
+	"settings": {}
+}

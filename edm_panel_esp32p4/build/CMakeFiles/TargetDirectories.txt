@@ -932,6 +932,13 @@ C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/esp
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/esp32_p4_function_ev_board/CMakeFiles/install.dir
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/esp32_p4_function_ev_board/CMakeFiles/install/local.dir
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/esp32_p4_function_ev_board/CMakeFiles/install/strip.dir
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/CMakeFiles/__idf_espressif__usb_host_cdc_acm.dir
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/CMakeFiles/edit_cache.dir
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/CMakeFiles/rebuild_cache.dir
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/CMakeFiles/list_install_components.dir
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/CMakeFiles/install.dir
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/CMakeFiles/install/local.dir
+C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/espressif__usb_host_cdc_acm/CMakeFiles/install/strip.dir
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/main/CMakeFiles/__idf_main.dir
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/main/CMakeFiles/edit_cache.dir
 C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build/esp-idf/main/CMakeFiles/rebuild_cache.dir
