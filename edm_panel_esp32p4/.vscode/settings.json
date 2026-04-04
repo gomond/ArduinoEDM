@@ -1,0 +1,16 @@
+{
+    "idf.currentSetup": "C:\\Users\\gomond\\esp\\v5.5.2\\esp-idf",
+    "idf.flashType": "UART",
+    "idf.portWin": "COM33",
+    "idf.openOcdConfigs": [
+        "board/esp32p4-builtin.cfg"
+    ],
+    "idf.customExtraVars": {
+        "IDF_TARGET": "esp32p4"
+    },
+    "cmake.ignoreCMakeListsMissing": true,
+    "cmake.configureOnOpen": false,
+    "cmake.enableAutomaticKitScan": false,
+    "cmake.sourceDirectory": "${workspaceFolder}/nonexistent",
+    "idf.monitorPort": "COM33"
+}

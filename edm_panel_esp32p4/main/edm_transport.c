@@ -9,6 +9,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "freertos/semphr.h"
+#include "driver/gpio.h"
 
 static const char *TAG = "edm_transport";
 
@@ -214,8 +215,9 @@ static esp_err_t uart_apply_config(const edm_transport_cfg_t *cfg)
         return err;
     }
 
+    // Explicitly set TX/RX only, disable CTS/RTS to avoid GPIO 8 conflict with I2C
     err = uart_set_pin(g_uart_num, cfg->tx_pin, cfg->rx_pin,
-                       UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+                       GPIO_NUM_NC, GPIO_NUM_NC);
     if (err != ESP_OK) {
         return err;
     }

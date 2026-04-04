@@ -7,6 +7,8 @@ idf_component_register(
         .
     REQUIRES
         lvgl
+        esp32_p4_function_ev_board
+        esp_lvgl_port
         esp_driver_uart
         esp_timer
         esp_common

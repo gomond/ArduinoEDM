@@ -1,0 +1,47 @@
+12:39:56:810 -> I (953) esp_psram: SPI SRAM memory test OK
+12:39:56:819 -> I (961) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+12:39:56:819 -> I (962) cpu_start: Pro cpu start user code
+12:39:56:820 -> I (962) cpu_start: cpu freq: 360000000 Hz
+12:39:56:824 -> I (964) app_init: Application information:
+12:39:56:829 -> I (968) app_init: Project name:     edm_panel_esp32p4
+12:39:56:833 -> I (972) app_init: App version:      4c7961b-dirty
+12:39:56:839 -> I (977) app_init: Compile time:     Apr  4 2026 12:07:14
+12:39:56:843 -> I (982) app_init: ELF file SHA256:  58bd03d12...
+12:39:56:847 -> I (986) app_init: ESP-IDF:          v5.5.2
+12:39:56:851 -> I (990) efuse_init: Min chip rev:     v0.1
+12:39:56:855 -> I (994) efuse_init: Max chip rev:     v1.99 
+12:39:56:858 -> I (998) efuse_init: Chip rev:         v1.3
+12:39:56:870 -> I (1002) heap_init: Initializing. RAM available for dynamic allocation:
+12:39:56:870 -> I (1008) heap_init: At 4FF2A5C0 len 00010A00 (66 KiB): RETENT_RAM
+12:39:56:876 -> I (1014) heap_init: At 4FF3AFC0 len 00004BF0 (18 KiB): RAM
+12:39:56:887 -> I (1019) heap_init: At 4FF46810 len 000397F0 (229 KiB): RAM
+12:39:56:887 -> I (1024) heap_init: At 501080A0 len 00007F60 (31 KiB): RTCRAM
+12:39:56:892 -> I (1030) heap_init: At 30100068 len 00001F98 (7 KiB): TCM
+12:39:56:898 -> I (1035) esp_psram: Adding pool of 32064K of PSRAM memory to heap allocator
+12:39:56:910 -> I (1041) esp_psram: Adding pool of 54K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+12:39:56:921 -> I (1053) esp_psram: Adding pool of 25K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+12:39:56:934 -> W (1064) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig
+12:39:56:938 -> I (1077) spi_flash: detected chip: generic
+12:39:56:941 -> I (1081) spi_flash: flash io: qio
+12:39:56:947 -> I (1084) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+12:39:56:954 -> I (1090) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+12:39:56:957 -> I (1097) main_task: Started on CPU0
+12:39:56:965 -> I (1101) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+12:39:56:968 -> I (1108) main_task: Calling app_main()
+12:39:56:972 -> I (1115) LVGL: Starting LVGL task
+12:39:56:977 -> W (1116) ledc: GPIO 23 is not usable, maybe conflict with others
+12:39:56:981 -> I (1120) ESP32_P4_EV: MIPI DSI PHY Powered on
+12:39:56:986 -> I (1125) ESP32_P4_EV: Install MIPI DSI LCD control panel
+12:39:56:991 -> I (1129) ESP32_P4_EV: Install ILI9881C LCD control panel
+12:39:56:994 -> I (1134) jd9365: version: 1.0.2
+12:39:57:140 -> I (1283) jd9365: LCD ID: 93 65 04
+12:39:57:267 -> I (1410) ESP32_P4_EV: Display initialized
+12:39:57:269 -> E (1412) lcd_panel: esp_lcd_panel_swap_xy(50): swap_xy is not supported by this panel
+12:39:57:271 -> W (1413) gsl3680: Unable to initialize the I2C address
+12:39:57:284 -> E (1415) gpio: gpio_set_level(240): GPIO output gpio_num error
+12:39:57:284 -> E (1420) gsl3680: touch_gsl3680_reset(464): GPIO set level error!
+12:39:57:290 -> E (1428) gsl3680: esp_lcd_touch_new_i2c_gsl3680(239): GSL3680 reset failed
+12:39:57:297 -> E (1433) gsl3680: Error (0x102)! Touch controller GSL3680 initialization failed!
+12:39:57:304 -> W (1440) ESP32_P4_EV: Touch initialization failed (0x102), continuing without touch
+12:39:57:308 -> I (1447) ESP32_P4_EV: Setting LCD backlight: 100%
+12:39:57:313 -> I (1452) edm_transport: transport started on UART1

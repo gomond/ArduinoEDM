@@ -22,6 +22,7 @@
 
 #include "lvgl.h"
 
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -102,6 +103,7 @@ static lv_obj_t *g_svc_tx_ta;
 static lv_obj_t *g_svc_rx_ta;
 static lv_obj_t *g_svc_baud_ta;
 static lv_obj_t *g_svc_uart_status;
+static lv_obj_t *g_popup_kb;
 
 /* Clock update timer */
 static lv_timer_t *g_clock_timer;
@@ -167,6 +169,54 @@ static void style_btn(lv_obj_t *btn, uint32_t color)
     lv_obj_set_style_radius(btn,     8,             0);
     lv_obj_set_style_border_width(btn, 0,           0);
     lv_obj_set_height(btn, BTN_H);
+}
+
+/* ---------------------------------------------------------------------------
+ * Text input helpers
+ * ------------------------------------------------------------------------ */
+
+static void hide_popup_keyboard(void)
+{
+    if (!g_popup_kb) {
+        return;
+    }
+
+    lv_keyboard_set_textarea(g_popup_kb, NULL);
+    lv_obj_add_flag(g_popup_kb, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void popup_keyboard_event_cb(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    if (code == LV_EVENT_READY || code == LV_EVENT_CANCEL) {
+        hide_popup_keyboard();
+    }
+}
+
+static void textarea_keyboard_event_cb(lv_event_t *e)
+{
+    lv_event_code_t code = lv_event_get_code(e);
+    lv_obj_t *ta = lv_event_get_target(e);
+
+    if (!g_popup_kb) {
+        return;
+    }
+
+    if (code == LV_EVENT_FOCUSED || code == LV_EVENT_CLICKED) {
+        lv_keyboard_mode_t mode = (lv_keyboard_mode_t)(uintptr_t)lv_event_get_user_data(e);
+        lv_keyboard_set_mode(g_popup_kb, mode);
+        lv_keyboard_set_textarea(g_popup_kb, ta);
+        lv_obj_remove_flag(g_popup_kb, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_move_foreground(g_popup_kb);
+        lv_obj_scroll_to_view_recursive(ta, LV_ANIM_OFF);
+    } else if (code == LV_EVENT_READY || code == LV_EVENT_CANCEL) {
+        hide_popup_keyboard();
+    }
+}
+
+static void enable_text_input(lv_obj_t *ta, lv_keyboard_mode_t mode)
+{
+    lv_obj_add_event_cb(ta, textarea_keyboard_event_cb, LV_EVENT_ALL, (void *)(uintptr_t)mode);
 }
 
 /* ---------------------------------------------------------------------------
@@ -352,15 +402,26 @@ static void svc_uart_apply_cb(lv_event_t *e)
 
     edm_transport_cfg_t cfg;
     edm_transport_get_config(&cfg);
-    char buf[24];
 
-    cfg.uart_num = (uart_port_t)atoi(lv_textarea_get_text(g_svc_uart_ta));
     cfg.tx_pin = atoi(lv_textarea_get_text(g_svc_tx_ta));
     cfg.rx_pin = atoi(lv_textarea_get_text(g_svc_rx_ta));
     cfg.baud = atoi(lv_textarea_get_text(g_svc_baud_ta));
 
     if (cfg.baud <= 0) {
         lv_label_set_text(g_svc_uart_status, "Invalid baud value");
+        lv_obj_set_style_text_color(g_svc_uart_status, COL(C_RED), 0);
+        return;
+    }
+
+    if (cfg.tx_pin < 0 || cfg.rx_pin < 0 || cfg.tx_pin == cfg.rx_pin) {
+        lv_label_set_text(g_svc_uart_status, "Invalid TX/RX pins");
+        lv_obj_set_style_text_color(g_svc_uart_status, COL(C_RED), 0);
+        return;
+    }
+
+    /* These pins are used by LCD backlight on supported board variants. */
+    if (cfg.tx_pin == 23 || cfg.rx_pin == 23 || cfg.tx_pin == 26 || cfg.rx_pin == 26) {
+        lv_label_set_text(g_svc_uart_status, "TX/RX cannot use GPIO23/GPIO26 (LCD backlight)");
         lv_obj_set_style_text_color(g_svc_uart_status, COL(C_RED), 0);
         return;
     }
@@ -615,9 +676,11 @@ static lv_obj_t *make_param_row(lv_obj_t *parent,
     lv_obj_t *ta = lv_textarea_create(row);
     lv_textarea_set_one_line(ta, true);
     lv_textarea_set_placeholder_text(ta, placeholder);
+    lv_textarea_set_accepted_chars(ta, "0123456789-");
     lv_obj_set_width(ta, LV_PCT(45));
     lv_obj_set_height(ta, BTN_H - 10);
     lv_obj_set_style_text_font(ta, &lv_font_montserrat_16, 0);
+    enable_text_input(ta, LV_KEYBOARD_MODE_NUMBER);
 
     if (out_ta) *out_ta = ta;
     return ta;
@@ -806,6 +869,7 @@ static void build_service_screen(lv_obj_t *tab)
 
     edm_transport_cfg_t cfg;
     edm_transport_get_config(&cfg);
+    char buf[24];
 
     /* Manual command console */
     lv_obj_t *cmd_title = lv_label_create(tab);
@@ -830,6 +894,7 @@ static void build_service_screen(lv_obj_t *tab)
     lv_obj_set_flex_grow(g_svc_cmd_ta, 1);
     lv_obj_set_height(g_svc_cmd_ta, BTN_H - 4);
     lv_obj_set_style_text_font(g_svc_cmd_ta, &lv_font_montserrat_14, 0);
+    enable_text_input(g_svc_cmd_ta, LV_KEYBOARD_MODE_TEXT_UPPER);
 
     lv_obj_t *btn_send = lv_button_create(cmd_row);
     lv_obj_set_size(btn_send, 100, BTN_H);
@@ -842,7 +907,7 @@ static void build_service_screen(lv_obj_t *tab)
     lv_obj_add_event_cb(btn_send, svc_send_cb, LV_EVENT_CLICKED, NULL);
 
     lv_obj_t *uart_title = lv_label_create(tab);
-    lv_label_set_text(uart_title, "UART Link Settings (live apply)");
+    lv_label_set_text(uart_title, "UART Link Settings (pins/baud live apply)");
     lv_obj_set_style_text_color(uart_title, COL(C_MUTED), 0);
     lv_obj_set_style_text_font(uart_title, &lv_font_montserrat_14, 0);
     lv_obj_set_style_pad_top(uart_title, 10, 0);
@@ -859,31 +924,39 @@ static void build_service_screen(lv_obj_t *tab)
 
     g_svc_uart_ta = lv_textarea_create(uart_row);
     lv_textarea_set_one_line(g_svc_uart_ta, true);
-    lv_textarea_set_placeholder_text(g_svc_uart_ta, "UART");
+    lv_textarea_set_placeholder_text(g_svc_uart_ta, "UART Port");
+    lv_textarea_set_accepted_chars(g_svc_uart_ta, "0123456789");
     lv_obj_set_size(g_svc_uart_ta, 80, BTN_H - 8);
     snprintf(buf, sizeof(buf), "%d", (int)cfg.uart_num);
     lv_textarea_set_text(g_svc_uart_ta, buf);
+    lv_obj_add_state(g_svc_uart_ta, LV_STATE_DISABLED);
 
     g_svc_tx_ta = lv_textarea_create(uart_row);
     lv_textarea_set_one_line(g_svc_tx_ta, true);
-    lv_textarea_set_placeholder_text(g_svc_tx_ta, "TX");
+    lv_textarea_set_placeholder_text(g_svc_tx_ta, "TX GPIO");
+    lv_textarea_set_accepted_chars(g_svc_tx_ta, "0123456789");
     lv_obj_set_size(g_svc_tx_ta, 100, BTN_H - 8);
     snprintf(buf, sizeof(buf), "%d", cfg.tx_pin);
     lv_textarea_set_text(g_svc_tx_ta, buf);
+    enable_text_input(g_svc_tx_ta, LV_KEYBOARD_MODE_NUMBER);
 
     g_svc_rx_ta = lv_textarea_create(uart_row);
     lv_textarea_set_one_line(g_svc_rx_ta, true);
-    lv_textarea_set_placeholder_text(g_svc_rx_ta, "RX");
+    lv_textarea_set_placeholder_text(g_svc_rx_ta, "RX GPIO");
+    lv_textarea_set_accepted_chars(g_svc_rx_ta, "0123456789");
     lv_obj_set_size(g_svc_rx_ta, 100, BTN_H - 8);
     snprintf(buf, sizeof(buf), "%d", cfg.rx_pin);
     lv_textarea_set_text(g_svc_rx_ta, buf);
+    enable_text_input(g_svc_rx_ta, LV_KEYBOARD_MODE_NUMBER);
 
     g_svc_baud_ta = lv_textarea_create(uart_row);
     lv_textarea_set_one_line(g_svc_baud_ta, true);
     lv_textarea_set_placeholder_text(g_svc_baud_ta, "Baud");
+    lv_textarea_set_accepted_chars(g_svc_baud_ta, "0123456789");
     lv_obj_set_size(g_svc_baud_ta, 150, BTN_H - 8);
     snprintf(buf, sizeof(buf), "%d", cfg.baud);
     lv_textarea_set_text(g_svc_baud_ta, buf);
+    enable_text_input(g_svc_baud_ta, LV_KEYBOARD_MODE_NUMBER);
 
     lv_obj_t *btn_uart = lv_button_create(uart_row);
     lv_obj_set_size(btn_uart, 120, BTN_H - 4);
@@ -895,7 +968,7 @@ static void build_service_screen(lv_obj_t *tab)
     lv_obj_add_event_cb(btn_uart, svc_uart_apply_cb, LV_EVENT_CLICKED, NULL);
 
     g_svc_uart_status = lv_label_create(tab);
-    lv_label_set_text(g_svc_uart_status, "");
+    lv_label_set_text(g_svc_uart_status, "UART port is fixed; avoid TX/RX on GPIO23/GPIO26 (LCD backlight).");
     lv_obj_set_style_text_color(g_svc_uart_status, COL(C_MUTED), 0);
     lv_obj_set_style_text_font(g_svc_uart_status, &lv_font_montserrat_14, 0);
 
@@ -1093,6 +1166,18 @@ void ui_build(int scr_w, int scr_h)
     build_alarms_screen(tab_alarms);
     build_service_screen(tab_service);
 
+    int kb_h = (scr_h - TOP_H - BOT_H) / 2;
+    if (kb_h < 220) {
+        kb_h = 220;
+    }
+
+    g_popup_kb = lv_keyboard_create(screen);
+    lv_obj_set_size(g_popup_kb, scr_w, kb_h);
+    lv_obj_set_pos(g_popup_kb, 0, scr_h - BOT_H - kb_h);
+    lv_obj_add_flag(g_popup_kb, LV_OBJ_FLAG_HIDDEN);
+    lv_obj_add_event_cb(g_popup_kb, popup_keyboard_event_cb, LV_EVENT_ALL, NULL);
+    lv_obj_move_foreground(g_popup_kb);
+
     /* Start with Run screen active */
     lv_tabview_set_active(tabview, 0, LV_ANIM_OFF);
 
@@ -1207,7 +1292,7 @@ void ui_add_event(const edm_evt_t *evt)
     int row = g_evt_row + 1;
 
     char ts[16];
-    snprintf(ts, sizeof(ts), "%u", evt->ts_ms);
+    snprintf(ts, sizeof(ts), "%lu", (unsigned long)evt->ts_ms);
 
     lv_table_set_cell_value(g_evt_table, (uint16_t)row, 0, ts);
     lv_table_set_cell_value(g_evt_table, (uint16_t)row, 1,

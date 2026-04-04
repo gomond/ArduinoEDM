@@ -3,3 +3,7 @@ dependencies:
   lvgl/lvgl:
     version: "9.2.*"
     public: true
+  esp32_p4_function_ev_board:
+    path: ../components/esp32_p4_function_ev_board
+  espressif/esp_lvgl_port:
+    version: "*"
