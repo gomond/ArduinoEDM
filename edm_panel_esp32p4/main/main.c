@@ -67,9 +67,6 @@ void app_main(void)
         .baud = 115200,
     };
 
-    // Enable debug logging for transport startup
-    esp_log_level_set("edm_transport", ESP_LOG_DEBUG);
-
     esp_err_t err = edm_transport_start(&transport_cfg);
     if (err != ESP_OK) {
         ESP_LOGW(TAG, "transport start failed (%s), running UI without serial", esp_err_to_name(err));

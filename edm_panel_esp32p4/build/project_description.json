@@ -1,7 +1,7 @@
 {
     "version":            "1.2",
     "project_name":       "edm_panel_esp32p4",
-    "project_version":    "4c7961b-dirty",
+    "project_version":    "8e9b644-dirty",
     "project_path":       "C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4",
     "idf_path":           "C:/Users/gomond/esp/v5.5.2/esp-idf",
     "build_dir":          "C:/Users/gomond/Documents/Arduino/ArduinoEDM/edm_panel_esp32p4/build",
