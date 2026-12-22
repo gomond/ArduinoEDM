@@ -35,11 +35,12 @@ EDM gap simulation based on an HX711 load-cell interface.
 - STEP: D5
 - DIR: D6
 - ALARM: D7 (active-low by default)
+- D10, D11: held LOW (ToolChangerShield J6, line-driver channels 3 and 4)
 
 ### Limit switches
 
-- LOWER limit: D8 (active-low by default)
-- UPPER limit: D9 (active-low by default)
+- LOWER limit: D9 (active-low by default)
+- UPPER limit: D8 (active-low by default)
 
 ### Encoder scale
 
@@ -49,8 +50,8 @@ EDM gap simulation based on an HX711 load-cell interface.
 
 ### Load cell front-end (EDM simulation)
 
-- HX DOUT: D10
-- HX SCK: D11
+- HX DOUT: A0
+- HX SCK: A1
 
 ## Wiring schematic
 
@@ -72,15 +73,15 @@ flowchart LR
   U -- D6 DIR --> D
   AL -- D7 ALARM --> U
 
-  U -- D8 LOWER_LIMIT --> L1
-  U -- D9 UPPER_LIMIT --> L2
+  U -- D9 LOWER_LIMIT --> L1
+  U -- D8 UPPER_LIMIT --> L2
 
   U -- D2 --> E
   U -- D3 --> E
   U -- D4 --> E
 
-  U -- D10 HX_DOUT --> H
-  U -- D11 HX_SCK --> H
+  U -- A0 HX_DOUT --> H
+  U -- A1 HX_SCK --> H
   H --- LC
 
   U --- GND
@@ -102,13 +103,13 @@ flowchart LR
 | UNO R4 D5 | STEP | Driver STEP+ (or STEP input) | Pulse output |
 | UNO R4 D6 | DIR | Driver DIR+ (or DIR input) | Direction output |
 | Driver ALARM output | ALARM | UNO R4 D7 | Active-low by default in firmware |
-| UNO R4 D8 | LOWER_LIMIT | Lower switch NO contact | Other side of switch to GND |
-| UNO R4 D9 | UPPER_LIMIT | Upper switch NO contact | Other side of switch to GND |
+| UNO R4 D9 | LOWER_LIMIT | Lower switch NO contact | Other side of switch to GND |
+| UNO R4 D8 | UPPER_LIMIT | Upper switch NO contact | Other side of switch to GND |
 | Encoder A | A | UNO R4 D2 | Interrupt-capable input |
 | Encoder B | B | UNO R4 D3 | Interrupt-capable input |
 | Encoder Z (optional) | Z | UNO R4 D4 | Set ENC_HAS_Z=true only when wired |
-| HX711 DOUT | HX_DOUT | UNO R4 D10 | Data from HX711 |
-| HX711 SCK | HX_SCK | UNO R4 D11 | Clock to HX711 |
+| HX711 DOUT | HX_DOUT | UNO R4 A0 | Data from HX711 |
+| HX711 SCK | HX_SCK | UNO R4 A1 | Clock to HX711 |
 | Load cell | E+/E-/A+/A- | HX711 terminals | Per HX711 board labeling |
 | UNO R4 5V | +5V | HX711 VCC, Encoder VCC | Keep current budget in mind |
 | UNO R4 GND | GND | Driver logic GND, HX711 GND, Encoder GND, switch returns | Common reference ground required |

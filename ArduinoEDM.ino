@@ -21,8 +21,12 @@ extern const uint16_t EEPROM_USED = 8;
 extern const int STEP_PIN = 5;
 extern const int DIR_PIN = 6;
 extern const int ALARM_PIN = 7;
-extern const int LOWER_LIMIT_PIN = 8;  // Optional: for additional safety limit switch input
-extern const int UPPER_LIMIT_PIN = 9;  // Optional: for additional safety limit switch input
+extern const int LOWER_LIMIT_PIN = 9;  // ToolChangerShield J9 "DownStop" (OC3)
+extern const int UPPER_LIMIT_PIN = 8;  // ToolChangerShield J7 "UpStop" (OC2)
+// ToolChangerShield: D10/D11 drive the AM26LS31's channels 3 and 4 out to J6. They are held LOW (J6 off),
+// because a floating input reads as HIGH to the line driver.
+extern const int J6_CH3_PIN = 10;
+extern const int J6_CH4_PIN = 11;
 
 // Scale connection per your recommended pinout.
 extern const int encA = 2;  // Scale A -> D2 (interrupt)
@@ -62,8 +66,8 @@ extern const unsigned long HX_READ_INTERVAL_MS = 12;  // min interval between HX
 extern const long HX_OUTLIER_ABS_CG = 12000;  // reject single-sample jumps larger than this (centi-g)
 
 // --- EDM Gap Simulation (HX711 + load cell) ---
-extern const int HX_DOUT_PIN = 10;
-extern const int HX_SCK_PIN = 11;
+extern const int HX_DOUT_PIN = A0;  // A0/A1 are free on ToolChangerShield (D10/D11 go to J6)
+extern const int HX_SCK_PIN = A1;
 float hx711ScaleFactor = 230.0f;  // raw units per gram (same meaning as your working HX711 sketch)
 bool edmFeedTowardLower = true;  // true: feed toward lower end, false: feed toward upper end
 long gapSparkEnter = 1200;
@@ -191,6 +195,10 @@ void setup() {
   pinMode(HX_DOUT_PIN, INPUT);
   pinMode(HX_SCK_PIN, OUTPUT);
   digitalWrite(HX_SCK_PIN, LOW);
+  pinMode(J6_CH3_PIN, OUTPUT);
+  pinMode(J6_CH4_PIN, OUTPUT);
+  digitalWrite(J6_CH3_PIN, LOW);
+  digitalWrite(J6_CH4_PIN, LOW);
 
   pinMode(encA, INPUT_PULLUP);
   pinMode(encB, INPUT_PULLUP);

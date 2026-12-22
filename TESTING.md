@@ -22,8 +22,8 @@ Use this as a pre-power checklist. Mark each item PASS before running motion.
 
 ### Limit switches (TB2)
 
-- [ ] Lower switch NO contact -> D8
-- [ ] Upper switch NO contact -> D9
+- [ ] Lower switch NO contact -> D9
+- [ ] Upper switch NO contact -> D8
 - [ ] Other side of each switch -> GND
 - [ ] Manual press test shows `LIM L:ON` / `LIM U:ON` in status line
 
@@ -37,8 +37,8 @@ Use this as a pre-power checklist. Mark each item PASS before running motion.
 
 ### HX711 and load cell (TB4/TB5)
 
-- [ ] HX711 DOUT -> D10
-- [ ] HX711 SCK -> D11
+- [ ] HX711 DOUT -> A0
+- [ ] HX711 SCK -> A1
 - [ ] HX711 VCC/GND correct
 - [ ] Load cell wired to HX711 (E+/E-/A+/A-)
 - [ ] HX711 wiring physically separated from motor/EDM power cabling
@@ -165,7 +165,7 @@ To verify it works:
 **Prerequisite:** EDM simulation must be disabled (`g` toggles it off) for these tests to avoid
 unintended axis motion.
 
-1. Wire HX711 DOUT → D10, SCK → D11.
+1. Wire HX711 DOUT → A0, SCK → A1.
 2. Send `u` — prints one raw sample:
    ```
    >> HX711 sample (centi-g): XXXX | tare: 0 | abs delta: XXXX
